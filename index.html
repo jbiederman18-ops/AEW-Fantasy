@@ -438,7 +438,7 @@
     font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tci); }
   .lg-sec:first-child { margin-top: 0; }
   .lg-sec span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .lg-row { background: #FFFDF8; border: var(--bd-soft); border-radius: 8px; scroll-margin: 12px 0 96px; transition: box-shadow .12s; }
+  .lg-row { background: #FFFDF8; border: var(--bd-soft); border-radius: 0; scroll-margin: 12px 0 96px; transition: box-shadow .12s; }
   .lg-rowbtn { all: unset; box-sizing: border-box; width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
     cursor: pointer; color: var(--ink); border-radius: 6px; }
   .lg-rowbtn:focus-visible { outline: 3px solid var(--ryback); outline-offset: -3px; }
@@ -448,7 +448,7 @@
   .lg-row .nm small { font-size: 11.5px; font-weight: 800; color: var(--tci); }
   .lg-row .pt { flex: none; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .lg-row.on .pt { background: var(--tc); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 8px; }
-  .lg-row.open { background: var(--card); border-color: var(--ink); border-radius: var(--r-card); box-shadow: 4px 4px 0 var(--tc); margin: 4px 0 6px; }
+  .lg-row.open { background: var(--card); border-color: var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--tc); margin: 4px 0 6px; }
   .lg-row.empty { opacity: 0.5; border-style: dashed; }
   .lg-row.empty .lg-rowbtn { cursor: default; }
   .lg-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 11px 38px; margin-top: -3px; }
@@ -494,11 +494,11 @@
   .lg-undo { height: 44px; padding: 0 14px; border: 2px solid var(--bg); border-radius: var(--r); background: transparent; color: var(--bg);
     font: 800 14px var(--font); cursor: pointer; white-space: nowrap; }
   /* the open wrestler's head: name + save dot + undo, sticks while you log them */
-  .lg-rowhead { display: flex; align-items: center; gap: 6px; padding-right: 8px; background: var(--card); border-radius: var(--r-card) var(--r-card) 0 0; }
+  .lg-rowhead { display: flex; align-items: center; gap: 6px; padding-right: 8px; background: var(--card); border-radius: 0; }
   .lg-rowhead .lg-rowbtn { flex: 1; min-width: 0; }
   .lg-rowhead .lg-dot { border: 1.5px solid var(--ink); }
   .lg-undo-mini { flex: none; width: 44px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    background: var(--bg); color: var(--ink); border: var(--bd); border-radius: var(--r); font: 800 20px/1 var(--font); }
+    background: var(--bg); color: var(--ink); border: var(--bd); border-radius: 0; font: 800 20px/1 var(--font); }
   .lg-undo-mini:disabled { opacity: 0.3; cursor: default; }
   .lg-substatus { display: none; }
   /* ── LOG MODE on phones: header and tab bar slide away while you scroll down,
@@ -1863,7 +1863,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1127-ticket-stubs';
+const BUILD_ID = 'b1127-square-rows';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
