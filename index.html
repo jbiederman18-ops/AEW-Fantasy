@@ -344,14 +344,17 @@
   .chart-legend-dot { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--ink); }
   .chart-scroll { overflow-x: auto; padding-bottom: 34px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
   .chart-scroll::-webkit-scrollbar { display: none; }
-  .chart-inner { display: flex; gap: 10px; align-items: flex-end; min-height: 120px; border-bottom: var(--bd); }
+  .chart-inner { display: flex; gap: 14px; align-items: flex-end; min-height: 120px; border-bottom: var(--bd); }
   .chart-col { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; position: relative; }
   .chart-bars-group { display: flex; align-items: flex-end; gap: 2px; height: 100px; }
   .chart-bar { width: 10px; min-height: 2px; border-radius: 2px 2px 0 0; transition: height 0.5s ease; }
   .chart-bar.maria { background: var(--team-maria); } .chart-bar.ryan { background: var(--team-ryan); }
   .chart-bar.josh { background: var(--team-josh); }   .chart-bar.erik { background: var(--team-erik); }
-  .chart-col-label { position: absolute; bottom: -30px; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap;
-    transform: rotate(-40deg); transform-origin: top center; }
+  /* flat two-line label under each show: type over date, centred on its bars */
+  .chart-col-label { position: absolute; top: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; line-height: 1.1; color: var(--muted); }
+  .chart-col-label b { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+  .chart-col-label span { font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
   /* wrestler rankings */
   .wrestler-wrap { margin-top: 22px; overflow: hidden; }
@@ -1863,7 +1866,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1127-square-rows';
+const BUILD_ID = 'b1127-chart-labels';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3339,7 +3342,7 @@ function renderShowChart() {
           return `<div class="chart-bar ${t}" style="height:${Math.max(h,pts>0?3:0)}px;" title="${TEAM_LABELS[t]}: ${pts}"></div>`;
         }).join('')}
       </div>
-      <div class="chart-col-label">${showLabel(show.type)} ${fmtShort(show.date)}</div>
+      <div class="chart-col-label"><b>${{dynamite:'Dyn',collision:'Coll',ppv:'PPV'}[show.type] || esc(showLabel(show.type))}</b><span>${fmtShort(show.date)}</span></div>
     </div>`;
   }).join('');
 }
