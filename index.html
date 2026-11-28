@@ -461,14 +461,27 @@
   .lg-groups { display: flex; flex-direction: column; gap: 13px; padding: 12px 12px 16px; border-top: 2px dashed var(--line); }
   .lg-grp-h { margin-bottom: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .lg-grp.big .lg-grp-h { color: var(--ryback); }
-  .lg-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  .lg-chip { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 11px; cursor: pointer; text-align: left;
-    background: var(--card); color: var(--ink); border: var(--bd); border-radius: 5px; box-shadow: 2px 2px 0 var(--tc);
+  /* ticket stubs: label + a torn-off points stub; quiet until logged */
+  .lg-grp-tog { all: unset; box-sizing: border-box; width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .lg-grp.big .lg-grp-tog { color: var(--ryback); }
+  .lg-grp-tog:disabled { cursor: default; }
+  .lg-grp-tog:focus-visible { outline: 3px solid var(--ryback); outline-offset: 2px; }
+  .lg-grp-meta { font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--muted); }
+  .lg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
+  .lg-chip { position: relative; display: flex; align-items: stretch; min-height: 46px; padding: 0; cursor: pointer; text-align: left;
+    background: var(--card); color: var(--ink); border: var(--bd); border-radius: 0; box-shadow: none;
     font: 700 14px/1.15 var(--font); touch-action: manipulation; transition: transform .06s, box-shadow .06s; }
   .lg-chip:active { transform: translate(2px, 2px); box-shadow: none; }
-  .lg-chip .p { font-size: 12.5px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .lg-grp.big .lg-chip .p { color: var(--ryback); }
-  .lg-chip.on { background: var(--tct); }
+  .lg-chip .l { flex: 1; min-width: 0; display: flex; align-items: center; padding: 6px 9px; }
+  .lg-chip .p { flex: none; min-width: 44px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    border-left: 2px dashed var(--ink); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lg-chip .p.t1 { background: var(--surface); color: var(--muted); }
+  .lg-chip .p.t2 { background: #FCEBD3; color: #7A4206; }
+  .lg-chip .p.t3 { background: #FBE0DE; color: #A3161C; }
+  .lg-chip.on { background: var(--tct); box-shadow: 3px 3px 0 var(--ink); }
+  .lg-chip.on .l { font-weight: 800; }
+  .lg-chip.on .p { background: var(--tc); color: var(--ink); }
   .lg-chip i { position: absolute; top: -9px; right: -7px; min-width: 20px; height: 20px; padding: 0 4px; display: flex; align-items: center; justify-content: center;
     background: var(--ink); color: var(--bg); border-radius: 4px; font-style: normal; font-size: 11px; font-weight: 800; }
   .lg-foot { position: sticky; bottom: 0; z-index: 3; margin-top: auto; display: flex; align-items: center; gap: 10px;
@@ -512,8 +525,9 @@
     /* chips: two even columns instead of ragged rows */
     .lg-groups { gap: 10px; padding: 10px 10px 12px; }
     .lg-grp-h { margin-bottom: 5px; }
-    .lg-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .lg-chip { justify-content: space-between; min-height: 44px; padding: 5px 9px; font-size: 13.5px; }
+    .lg-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .lg-chip { min-height: 46px; font-size: 14px; }
+    .lg-chip .l { padding: 5px 8px; }
   }
   .lg-undo:disabled { opacity: 0.35; cursor: default; }
 
@@ -1063,6 +1077,7 @@
     .sh-row:hover, .hm-tonight:hover, .sh-next:hover { transform: translate(-1px, -1px); }
     .lg-chip:hover { background: var(--bg); }
     .lg-chip.on:hover { background: var(--tct); filter: brightness(0.97); }
+    .lg-grp-tog:not(:disabled):hover { color: var(--ink); }
     .lg-tag:hover .x { opacity: 1; }
     .sheet-item:hover { background: var(--bg); }
     .btn-primary:hover, .draft-pick-btn:hover { filter: brightness(1.06); }
@@ -1848,7 +1863,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1114-ryback-track';
+const BUILD_ID = 'b1127-ticket-stubs';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3370,17 +3385,23 @@ function filterWrestlers(team, btn) {
 const LOG_GROUPS = [
   { label: 'In the ring', keys: ['win', 'main', 'loss', 'timelimit', 'squashJobber', 'squashNotable'] },
   { label: 'On the mic',  keys: ['promoLive', 'promoBack', 'respect'] },
-  { label: 'Chaos',       keys: ['runin', 'brawl', 'stunt', 'fluid'] },
-  { label: 'Big moments', big: true, keys: ['aewTitle', 'thirdTitle', 'defAew', 'defThird', 'faceheel', 'writtenoff'] },
+  { label: 'Chaos',       fold: true, keys: ['runin', 'brawl', 'stunt', 'fluid'] },
+  { label: 'Big moments', big: true, fold: true, keys: ['aewTitle', 'thirdTitle', 'defAew', 'defThird', 'faceheel', 'writtenoff'] },
 ];
 const TILE_LABELS = {
-  win: 'Win a match', main: 'Main event', loss: 'Loss on TV', timelimit: 'Draw / DQ',
-  squashJobber: 'Squash a jobber / cash', squashNotable: 'Squash a notable',
-  promoLive: 'Promo · live crowd', promoBack: 'Promo · backstage / little TV', respect: 'Respect / gets his shit in',
-  runin: 'Run-in', brawl: 'Brawl / beats up security', stunt: 'Stunt w/ prop', fluid: 'Fluid leak / five-star',
-  aewTitle: 'Wins AEW title', thirdTitle: 'Wins 3rd-party title', defAew: 'Defends AEW title', defThird: 'Defends 3rd-party',
-  faceheel: 'Face / heel turn', writtenoff: 'Written off / return / unmasks',
+  win: 'Win', main: 'Main event', loss: 'TV loss', timelimit: 'Draw / DQ',
+  squashJobber: 'Squash (jobber)', squashNotable: 'Squash (notable)',
+  promoLive: 'Live promo', promoBack: 'Backstage promo', respect: 'Gets his shit in',
+  runin: 'Run-in', brawl: 'Brawl', stunt: 'Prop stunt', fluid: 'Fluid / 5★',
+  aewTitle: 'AEW title win', thirdTitle: '3rd-party title win', defAew: 'AEW title defense', defThird: '3rd-party defense',
+  faceheel: 'Face / heel turn', writtenoff: 'Return / unmask',
 };
+// Folded groups (Chaos, Big moments) open on tap; a group with anything
+// logged for the open wrestler always shows.
+const logGrpOpen = {};
+function toggleLogGrp(label, team, letter) { logGrpOpen[label] = !logGrpOpen[label]; paintLogRow(team, letter); }
+// Points stub colour: small / mid / big swings.
+function ptsTier(p) { return p >= 12 ? 't3' : p >= 6 ? 't2' : 't1'; }
 const LOG_AUTOSAVE_MS = 900;
 const LOG_TEAM_KEY = 'aew_log_team';
 const LOG_RYAI_KEY = 'aew_log_ryai';
@@ -3833,12 +3854,20 @@ function logRowHTML(team, letter, opts) {
     return `<button type="button" class="lg-tag" data-t="${k}" aria-label="Take one ${escAttr(lbl)} off" onclick="stepAcc('${team}','${letter}','${k}',-1)">`
       + `${esc(lbl)} <b>+${ACC_BY_KEY[k].pts}${c > 1 ? ' ×' + c : ''}</b><span class="x" aria-hidden="true">−</span></button>`;
   }).join('') + '</div>';
-  if (open) html += '<div class="lg-groups">' + LOG_GROUPS.map(g =>
-    `<div class="lg-grp${g.big ? ' big' : ''}"><div class="lg-grp-h">${esc(g.label)}</div><div class="lg-chips">` + g.keys.map(k => {
+  if (open) html += '<div class="lg-groups">' + LOG_GROUPS.map(g => {
+    const n = g.keys.filter(k => counts[k]).length;
+    const shown = !g.fold || n > 0 || !!logGrpOpen[g.label];
+    const head = g.fold
+      ? `<button type="button" class="lg-grp-h lg-grp-tog" data-t="grp_${g.label.replace(/\W/g, '')}" aria-expanded="${shown}"${n ? ' disabled' : ''}`
+        + ` onclick="toggleLogGrp('${g.label}','${team}','${letter}')"><span>${esc(g.label)}</span>`
+        + `<span class="lg-grp-meta">${n ? n + ' logged' : shown ? '−' : g.keys.length + ' options +'}</span></button>`
+      : `<div class="lg-grp-h">${esc(g.label)}</div>`;
+    return `<div class="lg-grp${g.big ? ' big' : ''}">` + head + (shown ? '<div class="lg-chips">' + g.keys.map(k => {
       const lbl = TILE_LABELS[k], c = counts[k] || 0, p = ACC_BY_KEY[k].pts;
       return `<button type="button" class="lg-chip${c ? ' on' : ''}" data-k="${k}" aria-label="Add ${escAttr(lbl)}, ${p} points${c ? ', logged ' + c : ''}"`
-        + ` onclick="stepAcc('${team}','${letter}','${k}',1)">${esc(lbl)}<span class="p">+${p}</span>${c ? `<i>×${c}</i>` : ''}</button>`;
-    }).join('') + '</div></div>').join('') + '</div>';
+        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${esc(lbl)}</span><span class="p ${ptsTier(p)}">+${p}</span>${c ? `<i>×${c}</i>` : ''}</button>`;
+    }).join('') + '</div>' : '') + '</div>';
+  }).join('') + '</div>';
   return html + '</div>';
 }
 // Repaint one row in place, keeping focus on the same control.
