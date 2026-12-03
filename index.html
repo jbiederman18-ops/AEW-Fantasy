@@ -477,8 +477,13 @@
     font: 700 14px/1.15 var(--font); touch-action: manipulation; transition: transform .06s, box-shadow .06s; }
   .lg-chip:active { transform: translate(2px, 2px); box-shadow: none; }
   .lg-chip .l { flex: 1; min-width: 0; display: flex; align-items: center; padding: 6px 9px; }
-  .lg-chip .p { flex: none; min-width: 44px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
-    border-left: 2px dashed var(--ink); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  /* The torn-edge divider is drawn as a gradient strip, not a dashed border: dashed borders
+     on a fractionally-positioned flex item get snapped away by some engines (iOS Safari),
+     so the line vanished on some tiles. A background strip always paints. */
+  .lg-chip .p { position: relative; flex: none; min-width: 46px; display: flex; align-items: center; justify-content: center; padding: 0 4px 0 6px;
+    font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lg-chip .p::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, var(--ink) 0 4px, transparent 4px 7px); }
   .lg-chip .p.t1 { background: var(--surface); color: var(--muted); }
   .lg-chip .p.t2 { background: #FCEBD3; color: #7A4206; }
   .lg-chip .p.t3 { background: #FBE0DE; color: #A3161C; }
@@ -1518,9 +1523,9 @@ const SHORT_LABELS = {
   squashJobber:'Squash Jobber', squashNotable:'Squash Notable',
   promoBack:'Backstage Promo', promoLive:'Live Promo', faceheel:'Turn',
   timelimit:'Draw / DQ', respect:'Respect', loss:'Loss',
-  writtenoff:'Written Off / Return', stunt:'Prop Stunt', aewTitle:'AEW Title Win',
+  writtenoff:'Written Off / Return / Unmask', stunt:'Prop Stunt', aewTitle:'AEW Title Win',
   thirdTitle:'3rd-Party Title', defAew:'AEW Defense', defThird:'3rd-Party Defense',
-  brawl:'Brawl',
+  brawl:'Pull Apart/Guard Beatdown',
 };
 function shortLabel(key) { return SHORT_LABELS[key] || (ACC_BY_KEY[key] ? ACC_BY_KEY[key].label.split(' / ')[0] : key); }
 let quickKeysNow = QUICK_KEYS.slice();
@@ -3395,9 +3400,9 @@ const TILE_LABELS = {
   win: 'Win', main: 'Main event', loss: 'TV loss', timelimit: 'Draw / DQ',
   squashJobber: 'Squash (jobber)', squashNotable: 'Squash (notable)',
   promoLive: 'Live promo', promoBack: 'Backstage promo', respect: 'Gets his shit in',
-  runin: 'Run-in', brawl: 'Brawl', stunt: 'Prop stunt', fluid: 'Fluid / 5★',
+  runin: 'Run-in', brawl: 'Pull Apart/Guard Beatdown', stunt: 'Prop stunt', fluid: 'Fluid / 5★',
   aewTitle: 'AEW title win', thirdTitle: '3rd-party title win', defAew: 'AEW title defense', defThird: '3rd-party defense',
-  faceheel: 'Face / heel turn', writtenoff: 'Return / unmask',
+  faceheel: 'Face / heel turn', writtenoff: 'Written off / Return / Unmask',
 };
 // Folded groups (Chaos, Big moments) open on tap; a group with anything
 // logged for the open wrestler always shows.
