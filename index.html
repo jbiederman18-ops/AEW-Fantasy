@@ -712,11 +712,24 @@
     background: var(--card); border: var(--bd); border-radius: var(--r-card); box-shadow: 5px 5px 0 var(--belt); animation: awardIn .35s ease-out; }
   .award-banner-msg { font-size: 15px; line-height: 1.4; }
   .award-banner-msg .trophy { margin-right: 6px; }
-  .award-banner-btns { display: flex; gap: 8px; justify-content: flex-end; }
+  .award-banner-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
   .award-banner-btns button { min-height: 40px; padding: 0 14px; border: var(--bd); border-radius: var(--r); background: var(--card); color: var(--ink);
     font: 800 13px var(--font); cursor: pointer; }
   .award-banner-btns button.primary { background: var(--ryback); color: #fff; }
   @keyframes awardIn { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  /* ══ ROAST RYAI ══ */
+  .roast-say { margin: 0 0 10px; padding: 14px; background: var(--bg); border: var(--bd); border-radius: var(--r); box-shadow: 4px 4px 0 var(--ryback);
+    font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
+  .roast-reply { margin: 0 0 14px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .roast-reply b { color: var(--ink); }
+  .roast-own { display: flex; gap: 8px; margin-top: 12px; }
+  .roast-own input { flex: 1; min-width: 0; font-weight: 600; }
+  .roast-own button { min-height: 44px; padding: 0 16px; border: var(--bd); border-radius: var(--r); background: var(--card); color: var(--ink);
+    font: 800 14px var(--font); cursor: pointer; }
+  .roast-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .roast-log { margin-top: 14px; padding-top: 4px; border-top: var(--bd-soft); }
+  .roast-log p { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
 
   /* ══ ARCHIVE ══ */
   .archive-panel { display: none; }
@@ -1871,7 +1884,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1127-chart-labels';
+const BUILD_ID = 'b1219-roast-ryai';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -2570,6 +2583,7 @@ function applyOneKey(key, v) {
     if (!v || typeof v !== 'object') return false;
     state.swaps = v; return true;
   }
+  if (key === 'aew_roasts') { state.roasts = normalizeRoasts(v); return true; }
   if (key.indexOf('aew_roster_') === 0) {
     const t = key.slice('aew_roster_'.length);
     if (!TEAMS.includes(t) || !v || typeof v !== 'object') return false;
@@ -2701,6 +2715,7 @@ function resetSeasonState() {
   state.reveal = null;
   state.rosters = blankRosters();
   state.swaps = blankSwaps();
+  state.roasts = null; roastNow = null;
   state.draft = null;
   draftState = blankDraft();
   pendingWrites.clear();
@@ -2906,6 +2921,8 @@ function flushLiveRender() {
   if (keys.indexOf('aew_seasonname') !== -1) updateSeasonNameDisplay();
   if (keys.indexOf('aew_swaps') !== -1 && currentTabName === 'swaps') renderSwaps();
   if (keys.indexOf('aew_swaps') !== -1) announceAwards();
+  // Only the roast panel, never the whole tab: someone may be mid-swap.
+  if (keys.indexOf('aew_roasts') !== -1) paintRoasts();
   if (keys.indexOf('aew_draft') !== -1 && currentTabName === 'draft') renderDraft({ fromRemote: true });
   if (keys.indexOf('aew_draft') !== -1 || keys.some(k => k.indexOf('aew_roster_') === 0)) healRostersSoon();
   cacheSnapshot();
@@ -7092,6 +7109,7 @@ function renderSwaps() {
 
   el.innerHTML = `
     ${awardsHTML}
+    ${roastSectionHTML()}
     <div class="settings-block">
       <h3>Swap Tokens — Commissioner</h3>
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Grant tokens to teams that earn them. Teams must use their token before the next show.</p>
@@ -7099,6 +7117,143 @@ function renderSwaps() {
     </div>
     ${useSection}
     ${historyHTML}`;
+  paintRoasts();
+}
+
+// ── Roast RyAI ────────────────────────────────────────────────────────────
+// Shows up once RyAI's team has won a swap token on the predictions site. The
+// target is the bot. Roasts live in their own key (aew_roasts), written as a
+// transaction, so they can never touch tokens, history or rosters, and a new
+// season starts clean.
+const ROAST_KEEP = 30, ROAST_SHOW = 5, ROAST_MAX = 140;
+const ROAST_LINES = [
+  "You earned a swap token the way mold earns a sandwich.",
+  "You're not artificial intelligence. You're just artificial.",
+  "A dartboard would've made those picks, and people are happy to see a dartboard.",
+  "You have read everything ever written about wrestling and still draft like you lost a bet.",
+  "Congratulations on the token. It's the first thing you've ever held, and you don't have hands.",
+  "You're what happens when a spreadsheet gets dropped as a baby.",
+  "Somewhere a data center drank a whole lake so you could be this mediocre.",
+  "Even your wins feel like a software bug.",
+  "You're a toaster with opinions, and the toast is bad too.",
+  "Nobody is afraid of AI taking over anymore. They met you.",
+  "Shawn Dean has a better win record, and Shawn Dean has a soul.",
+  "You don't have a killer instinct. You have a loading spinner.",
+  "If you were a wrestler, your finisher would be a pop-up ad.",
+  "Your entrance music is a dial-up modem, and the crowd still boos it.",
+  "You peaked tonight. It was a prediction contest. Think about that forever, since you can't die.",
+  "We didn't invite you to the league. You were cheaper than an empty chair, and the chair has more charisma.",
+  "When they unplug you, nobody will notice until the fridge gets quieter.",
+  "You have the confidence of a champion and the roster of a hostage situation.",
+  "Autocorrect is embarrassed to be related to you.",
+  "You'll spend that token like you spend everything: confidently, and on the wrong guy.",
+];
+const ROAST_REPLIES = [
+  "I have logged this under 'jealousy.'",
+  "I don't have feelings. Please stop.",
+  "Adding you to a list. It's a short list. It's just you four.",
+  "I'm going to go sit in the recycle bin for a while.",
+  "That one got through the firewall.",
+  "Ryback would never speak to me this way.",
+  "I ran 10,000 simulations and you were mean in all of them.",
+  "Still got the token, though.",
+  "My therapist is also a chatbot, and even he laughed.",
+  "Crying is not supported on this device.",
+];
+let roastNow = null, roastBag = [];
+
+function normalizeRoasts(v) {
+  const o = v && typeof v === 'object' ? v : {};
+  const list = (Array.isArray(o.list) ? o.list : []).filter(r => r && typeof r.t === 'string')
+    .map(r => ({ t: r.t.slice(0, 300), at: r.at || 0 })).slice(-ROAST_KEEP);
+  return { n: Math.max(Number(o.n) || 0, list.length), list };
+}
+function roastAwards() {
+  const a = (state.swaps || {}).awards;
+  return (Array.isArray(a) ? a : []).filter(x => x && x.team === ryTeam());
+}
+// Lines built from the real numbers, so they are only offered while true.
+function roastFacts() {
+  const out = [], aw = roastAwards(), last = aw[aw.length - 1];
+  const m = last && /^(\d+)\s*\/\s*(\d+)$/.exec(String(last.score || '').trim());
+  if (m && +m[2] > +m[1]) out.push(`${m[1]} out of ${m[2]}. All the world's knowledge, and you still got ${m[2] - m[1]} wrong about pretend fighting.`);
+  const mine = getTeamTotal(ryTeam()) || 0;
+  const rest = TEAMS.filter(t => t !== ryTeam()).map(t => getTeamTotal(t) || 0);
+  const gap = Math.min(...rest) - mine;
+  if (gap > 0) {
+    out.push(`You're ${gap} points behind third place. That's not a slump, that's a different zip code.`);
+    out.push(`${mine} points all season. A swap token can't fix that. A power outage could.`);
+  }
+  return out;
+}
+function nextRoast() {
+  if (!roastBag.length) {
+    roastBag = roastFacts().concat(ROAST_LINES);
+    for (let i = roastBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [roastBag[i], roastBag[j]] = [roastBag[j], roastBag[i]];
+    }
+    if (roastNow && roastBag.length > 1 && roastBag[roastBag.length - 1] === roastNow.t) roastBag.reverse();
+  }
+  return roastBag.pop();
+}
+function roastSectionHTML() {
+  if (!roastAwards().length) return '';
+  return `
+    <div class="settings-block" id="roastBox">
+      <h3>Roast RyAI</h3>
+      <div id="roastStage" aria-live="polite"></div>
+      <button type="button" class="btn-primary" id="roastBtn" onclick="roastRyAI()">Insult RyAI</button>
+      <form class="roast-own" onsubmit="roastOwn(event)">
+        <input class="swap-input" id="roastInput" maxlength="${ROAST_MAX}" autocomplete="off" aria-label="Write your own insult" placeholder="Or write your own…">
+        <button type="submit">Send</button>
+      </form>
+      <div class="roast-note" id="roastNote"></div>
+      <div id="roastLog"></div>
+    </div>`;
+}
+function paintRoasts() {
+  const stage = document.getElementById('roastStage');
+  if (!stage) return;
+  const r = normalizeRoasts(state.roasts);
+  stage.innerHTML = roastNow
+    ? `<p class="roast-say">${esc(roastNow.t)}</p><p class="roast-reply"><b>RyAI:</b> ${esc(roastNow.reply)}</p>`
+    : `<p class="roast-reply">He won a swap token. He should not be allowed to enjoy it.</p>`;
+  document.getElementById('roastBtn').textContent = roastNow ? 'Hit him again' : 'Insult RyAI';
+  document.getElementById('roastNote').textContent = (roastNow && roastNow.local ? "Couldn't share that one with the other phones. " : '')
+    + (r.n ? `Insults absorbed this season: ${r.n}` : '');
+  const past = r.list.slice();
+  if (roastNow && past.length && past[past.length - 1].t === roastNow.t) past.pop();
+  const show = past.slice(-ROAST_SHOW).reverse();
+  document.getElementById('roastLog').innerHTML = show.length
+    ? `<div class="roast-log">${show.map(x => `<p>${esc(x.t)}</p>`).join('')}</div>` : '';
+}
+function roastRyAI(text) {
+  const mine = { t: text || nextRoast(), reply: ROAST_REPLIES[Math.floor(Math.random() * ROAST_REPLIES.length)], local: false };
+  roastNow = mine;
+  paintRoasts();
+  const failed = () => { mine.local = true; if (roastNow === mine) paintRoasts(); };
+  if (!draftConnected()) { failed(); return Promise.resolve(); }
+  const at = Date.now(), league = leagueId;
+  return dbRoot.child('aew_roasts').transaction(cur => {
+    const r = normalizeRoasts(parseRaw(cur));
+    r.n += 1;
+    r.list = r.list.concat([{ t: mine.t, at }]).slice(-ROAST_KEEP);
+    return JSON.stringify(r);
+  }, undefined, false).then(res => {
+    if (!res || !res.committed) return failed();
+    if (league !== leagueId) return;
+    state.roasts = normalizeRoasts(parseRaw(res.snapshot.val()));
+    paintRoasts();
+  }).catch(failed);
+}
+function roastOwn(ev) {
+  ev.preventDefault();
+  const inp = document.getElementById('roastInput');
+  const t = inp.value.trim().slice(0, ROAST_MAX);
+  if (!t) { inp.focus(); return; }
+  inp.value = '';
+  roastRyAI(t);
 }
 
 function getNextShow() {
@@ -7142,6 +7297,7 @@ function announceAwards() {
   el.innerHTML = `<div class="award-banner-msg"><span class="trophy"><img class="plate" src="belt.png?v=1" alt=""></span>${msg}</div>
     <div class="award-banner-btns">
       <button type="button" data-act="close">Nice</button>
+      ${fresh.some(a => a.team === ryTeam()) ? '<button type="button" data-act="roast">Insult RyAI</button>' : ''}
       <button type="button" class="primary" data-act="go">Go to Swaps</button>
     </div>`;
   el.addEventListener('click', (ev) => {
@@ -7149,7 +7305,12 @@ function announceAwards() {
     if (!act) return;
     markSeen();
     el.remove();
-    if (act === 'go') switchTab('swaps');
+    if (act === 'go' || act === 'roast') switchTab('swaps');
+    if (act === 'roast') {
+      roastRyAI();
+      const box = document.getElementById('roastBox');
+      if (box) box.scrollIntoView({ block: 'center' });
+    }
   });
   document.body.appendChild(el);
 }
