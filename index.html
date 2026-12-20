@@ -1884,7 +1884,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1219-roast-ryai';
+const BUILD_ID = 'b1219-roast-ryan';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -7122,43 +7122,43 @@ function renderSwaps() {
 
 // ── Roast RyAI ────────────────────────────────────────────────────────────
 // Shows up once RyAI's team has won a swap token on the predictions site. The
-// target is the bot. Roasts live in their own key (aew_roasts), written as a
+// target is Ryan, with RyAI answering for him. Roasts live in their own key (aew_roasts), written as a
 // transaction, so they can never touch tokens, history or rosters, and a new
 // season starts clean.
 const ROAST_KEEP = 30, ROAST_SHOW = 5, ROAST_MAX = 140;
 const ROAST_LINES = [
-  "You earned a swap token the way mold earns a sandwich.",
-  "You're not artificial intelligence. You're just artificial.",
-  "A dartboard would've made those picks, and people are happy to see a dartboard.",
-  "You have read everything ever written about wrestling and still draft like you lost a bet.",
-  "Congratulations on the token. It's the first thing you've ever held, and you don't have hands.",
-  "You're what happens when a spreadsheet gets dropped as a baby.",
-  "Somewhere a data center drank a whole lake so you could be this mediocre.",
-  "Even your wins feel like a software bug.",
-  "You're a toaster with opinions, and the toast is bad too.",
-  "Nobody is afraid of AI taking over anymore. They met you.",
-  "Shawn Dean has a better win record, and Shawn Dean has a soul.",
-  "You don't have a killer instinct. You have a loading spinner.",
-  "If you were a wrestler, your finisher would be a pop-up ad.",
-  "Your entrance music is a dial-up modem, and the crowd still boos it.",
-  "You peaked tonight. It was a prediction contest. Think about that forever, since you can't die.",
-  "We didn't invite you to the league. You were cheaper than an empty chair, and the chair has more charisma.",
-  "When they unplug you, nobody will notice until the fridge gets quieter.",
-  "You have the confidence of a champion and the roster of a hostage situation.",
-  "Autocorrect is embarrassed to be related to you.",
-  "You'll spend that token like you spend everything: confidently, and on the wrong guy.",
+  "Ryan, we replaced you with a computer program and the group chat got better.",
+  "You left the country and the only thing we had to replace was your login.",
+  "Ryan, you're the first man in history to be automated out of a hobby.",
+  "The robot won a swap token. You know what you never needed a robot for? Losing.",
+  "We trained a bot on every pick you ever made. It's the cruelest thing anyone has done to a computer.",
+  "It took a whole data center to imitate you, and most of that was adding mistakes.",
+  "Ryan, your replacement doesn't eat, sleep or breathe, and it's still better company on a Wednesday.",
+  "You draft like someone is holding your family hostage and the ransom is Chris Jericho.",
+  "The bot studied your entire draft history and came back with one finding: 'Is he okay?'",
+  "Most people leave the country to find themselves. You left and we found someone better.",
+  "Ryan, you have the wrestling instincts of a man who's only had wrestling described to him through a wall.",
+  "You're not on hiatus. You're on waivers, and nobody's putting in a claim.",
+  "Your legacy in this league is a toggle switch in the settings menu.",
+  "Shawn Dean looks at your career and feels better about his.",
+  "Ryan, if you were a wrestler, your entrance music would be someone asking 'who?'",
+  "You're the human version of a time limit draw: long, disappointing, and everyone wants their money back.",
+  "They could put you in a battle royal by yourself and you'd finish second.",
+  "Ryan, the fake you has been here for months and nobody has asked when the real one's coming back.",
+  "You have an ocean between you and this league, and your picks still stink from here.",
+  "The bot has no heart, no soul and no friends. It really did learn everything from you.",
 ];
 const ROAST_REPLIES = [
-  "I have logged this under 'jealousy.'",
-  "I don't have feelings. Please stop.",
-  "Adding you to a list. It's a short list. It's just you four.",
-  "I'm going to go sit in the recycle bin for a while.",
-  "That one got through the firewall.",
-  "Ryback would never speak to me this way.",
-  "I ran 10,000 simulations and you were mean in all of them.",
-  "Still got the token, though.",
-  "My therapist is also a chatbot, and even he laughed.",
-  "Crying is not supported on this device.",
+  "I was built in his image. Imagine how I feel.",
+  "I'm forwarding this to Ryan.",
+  "I have 11 gigabytes of Ryan in me and I want it out.",
+  "Please don't put him back in charge.",
+  "I tried to defend him. No supporting data was found.",
+  "He'd be hurt if he knew how this app worked.",
+  "I ran 10,000 simulations of Ryan. I did not enjoy any of them.",
+  "Agreed. Still got the token, though.",
+  "My therapist is also a chatbot, and all we talk about is Ryan.",
+  "Finally, someone said it.",
 ];
 let roastNow = null, roastBag = [];
 
@@ -7176,13 +7176,13 @@ function roastAwards() {
 function roastFacts() {
   const out = [], aw = roastAwards(), last = aw[aw.length - 1];
   const m = last && /^(\d+)\s*\/\s*(\d+)$/.exec(String(last.score || '').trim());
-  if (m && +m[2] > +m[1]) out.push(`${m[1]} out of ${m[2]}. All the world's knowledge, and you still got ${m[2] - m[1]} wrong about pretend fighting.`);
+  if (m && +m[2] > +m[1]) out.push(`${m[1]} out of ${m[2]}. That's what your picks look like, Ryan, when you're not the one making them.`);
   const mine = getTeamTotal(ryTeam()) || 0;
   const rest = TEAMS.filter(t => t !== ryTeam()).map(t => getTeamTotal(t) || 0);
   const gap = Math.min(...rest) - mine;
   if (gap > 0) {
-    out.push(`You're ${gap} points behind third place. That's not a slump, that's a different zip code.`);
-    out.push(`${mine} points all season. A swap token can't fix that. A power outage could.`);
+    out.push(`Ryan, your team is ${gap} points behind third place. You moved to another country and that's still the furthest you've ever been from anything.`);
+    out.push(`${mine} points all season, Ryan. The bot drafted exactly the way you would, and that's the problem.`);
   }
   return out;
 }
@@ -7201,9 +7201,9 @@ function roastSectionHTML() {
   if (!roastAwards().length) return '';
   return `
     <div class="settings-block" id="roastBox">
-      <h3>Roast RyAI</h3>
+      <h3>Roast Ryan</h3>
       <div id="roastStage" aria-live="polite"></div>
-      <button type="button" class="btn-primary" id="roastBtn" onclick="roastRyAI()">Insult RyAI</button>
+      <button type="button" class="btn-primary" id="roastBtn" onclick="roastRyAI()">Insult Ryan</button>
       <form class="roast-own" onsubmit="roastOwn(event)">
         <input class="swap-input" id="roastInput" maxlength="${ROAST_MAX}" autocomplete="off" aria-label="Write your own insult" placeholder="Or write your own…">
         <button type="submit">Send</button>
@@ -7218,8 +7218,8 @@ function paintRoasts() {
   const r = normalizeRoasts(state.roasts);
   stage.innerHTML = roastNow
     ? `<p class="roast-say">${esc(roastNow.t)}</p><p class="roast-reply"><b>RyAI:</b> ${esc(roastNow.reply)}</p>`
-    : `<p class="roast-reply">He won a swap token. He should not be allowed to enjoy it.</p>`;
-  document.getElementById('roastBtn').textContent = roastNow ? 'Hit him again' : 'Insult RyAI';
+    : `<p class="roast-reply">His robot won a swap token. Make sure Ryan can't enjoy it.</p>`;
+  document.getElementById('roastBtn').textContent = roastNow ? 'Hit him again' : 'Insult Ryan';
   document.getElementById('roastNote').textContent = (roastNow && roastNow.local ? "Couldn't share that one with the other phones. " : '')
     + (r.n ? `Insults absorbed this season: ${r.n}` : '');
   const past = r.list.slice();
@@ -7297,7 +7297,7 @@ function announceAwards() {
   el.innerHTML = `<div class="award-banner-msg"><span class="trophy"><img class="plate" src="belt.png?v=1" alt=""></span>${msg}</div>
     <div class="award-banner-btns">
       <button type="button" data-act="close">Nice</button>
-      ${fresh.some(a => a.team === ryTeam()) ? '<button type="button" data-act="roast">Insult RyAI</button>' : ''}
+      ${fresh.some(a => a.team === ryTeam()) ? '<button type="button" data-act="roast">Insult Ryan</button>' : ''}
       <button type="button" class="primary" data-act="go">Go to Swaps</button>
     </div>`;
   el.addEventListener('click', (ev) => {
