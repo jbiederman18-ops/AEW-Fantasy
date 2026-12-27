@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@500;600;700&display=swap');
+/* FIGHT BILL: an arena poster. Black wood type printed straight onto a yellow-to-pink split fountain. */
+:root{--bg:#FFD21F;--card:#FFF9E3;--surface:#FFF3C4;--ink:#17110F;--text:#17110F;--muted:#4E3528;--line:rgba(23,17,15,.28);--line-2:rgba(23,17,15,.5);--border:#17110F;
+--red:#C8102E;--ryback:#C8102E;--belt:#FFD21F;--gold:#17110F;--teal:#00574A;--row:#FFF9E3;--tag-bg:#17110F;--tag-fg:#FFD21F;--track:rgba(23,17,15,.16);--t2:#FFE27A;--t2i:#17110F;--t3:#17110F;--t3i:#FFD21F;
+--dynamite:#FFD21F;--collision:#7CC7FF;--ppv:#FF7FB0;--notice:#FFF9E3;
+--font:'Archivo Narrow','Arial Narrow',sans-serif;--d:'Anton','Impact','Arial Narrow',sans-serif;
+--bd:3px solid #17110F;--bd-soft:2px solid #17110F;--r-tag:0px;--r:0px;--r-card:0px;--sh:none;--sh-sm:none}
+body{background:linear-gradient(180deg,#FFD91F 0,#FFB321 38%,#FF7A4A 68%,#FF5C97 100%);font-size:16px;font-weight:500}
+header{background:none;border-bottom:3px solid var(--ink)}
+.logo-aew{font:700 14px/1 var(--font);text-transform:uppercase;letter-spacing:0}.logo-aew em{font:400 40px/1 var(--d);color:var(--ink);text-shadow:none;letter-spacing:0;margin-top:0}
+.logo-season{transform:none;background:var(--ink);color:#FFD21F;border:0;font:400 16px/1.2 var(--d);text-transform:uppercase;padding:3px 9px}
+#syncStatus{background:none;border:0;padding:0;height:18px;font-size:13px;letter-spacing:0;text-transform:none}
+.sync-ok::before{border:0;border-radius:50%;background:var(--ink)}
+nav{background:var(--ink);border:0}nav button{color:#D9CDB4;font-size:13px}nav button.active{color:#FFD21F}nav button.active::after{display:none}
+nav button.nav-log,nav button.nav-log.active{border-radius:0;box-shadow:none;border:3px solid var(--ink);background:#FFD21F;color:var(--ink)}
+.section-title,.hm-h h2,.chart-header,.wrestler-wrap-header h3,.settings-block h3,.swap-use-section h3,.draft-board-title{font-family:var(--d);font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:1.05}
+.section-title{font-size:54px;justify-content:center;border-bottom:3px solid var(--ink);padding-bottom:8px}.section-title span{color:inherit}
+.hm-h{display:grid;justify-items:center;gap:0;border-top:7px solid var(--ink);padding-top:7px;text-align:center;margin-inline:0}.hm-h::before{content:'';justify-self:stretch;border-top:2px solid var(--ink);margin-bottom:8px}
+.hm-h h2{font-size:32px}.hm-h small{color:var(--ink);font-size:15px;text-align:center}.hm-h button{font-size:16px;min-height:40px}
+#standingsList{background:none;border:0;box-shadow:none;padding:0;gap:0}
+.lb-row,.lb-row.first{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;background:none;border-bottom:3px solid var(--ink);padding:9px 0 11px;text-align:center}
+.lb-rank,.lb-row.first .lb-rank{width:15px;height:.82em;border:2px solid var(--ink);font-size:46px;order:0;overflow:hidden;text-indent:99px;flex:none}
+.lb-main{display:contents}.lb-top{order:1;flex-wrap:nowrap}
+.lb-name{font:400 46px/1.05 var(--d);text-transform:uppercase;letter-spacing:0}.lb-pts{order:2;font:400 46px/1.05 var(--d);letter-spacing:0}
+.lb-bar{display:none}.lb-sub{order:4;flex:1 0 100%;justify-content:center;font-size:15px;color:var(--ink)}
+.lb-row.first{padding:2px 0 14px}.lb-row.first .lb-name,.lb-row.first .lb-pts{font-size:clamp(66px,21.5vw,92px);line-height:1.08}.lb-row.first .lb-rank{font-size:80px;width:20px}
+.lb-row.first .lb-top{display:contents}.lb-row.first .lb-name{order:1}.lb-pace{order:3;flex:1 0 100%;font:400 21px/1 var(--d);letter-spacing:.02em;padding:8px;text-align:center}.lb-row.first .lb-sub{margin-top:7px}
+.hm-tonight,.sh-next{background:var(--ink);border:0;padding:16px}.hm-show{font:400 40px/1.05 var(--d);text-transform:uppercase;letter-spacing:0;color:#FFD21F}
+.hm-kick{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}.live-tag{letter-spacing:0;color:#C8102E}
+.sh-next-go{border:0;font:400 19px/1 var(--d);text-transform:uppercase}
+#hmScorers,#hmNights{background:none;border:0;padding:0}.bn-row{border-top:2px solid var(--ink)}
+.bn-rank{font:400 24px/1 var(--d);color:var(--ink);width:22px}.bn-row:first-child .bn-rank{color:inherit}.bn-name{font:400 23px/1.2 var(--d);text-transform:uppercase}.bn-pts{font:400 30px/1 var(--d)}.bn-show{color:var(--ink);font-size:14.5px}
+.fv-team{border:0;color:var(--ink);background:none;padding:0;text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:600}
+.fv-team::before{content:'';display:inline-block;width:10px;height:10px;background:var(--tc);border:1.5px solid var(--ink);margin-right:6px}
+.chart-header,.wrestler-wrap-header h3{font-size:27px}.settings-block h3,.swap-use-section h3{font-size:23px}
+.wr-pts,.roster-pts-view,.sh-pts b{font:400 23px/1 var(--d)}.wr-name,.roster-name-view{font-size:17px}
+.filter-tab,.sh-filter button{font-size:16px}.filter-tab.active,.sh-filter button[aria-pressed="true"]{color:#FFD21F;box-shadow:none}
+.filter-tab.maria.active,.filter-tab.ryan.active,.filter-tab.josh.active,.filter-tab.erik.active{color:var(--ink);box-shadow:none}
+.sh-type{font:400 18px/1 var(--d);letter-spacing:0;width:56px}.sh-name{font:400 23px/1.1 var(--d);text-transform:uppercase}.sh-meta{font-size:14px}.sh-row.cur{box-shadow:none;background:#FFE98F}.sh-row.future,.sh-row.future .sh-type{border-color:var(--ink);border-style:solid;color:var(--ink)}
+.lg-head{background:none}.lg-show{font:400 38px/1.1 var(--d);text-shadow:none;letter-spacing:0}.lg-kick{color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px}
+body.log-mode .lg-substatus,body.log-mode .lg-substatus .lg-status{color:var(--ink);font-size:13px}
+.lg-tab b,.lg-switch-txt b{font-size:14.5px}.lg-tab span,.lg-switch-txt span{font:400 23px/1 var(--d)}.lg-tab[aria-selected="true"]{box-shadow:none;outline:2px solid var(--ink)}.lg-switch{background:var(--card)}
+.lg-sec{font:400 23px/1.1 var(--d);letter-spacing:0;color:var(--ink);border-bottom-color:var(--ink)}
+.lg-row .nm b{font-size:18px}.lg-row .pt{font:400 20px/1.25 var(--d)}.lg-row.on .pt{border-radius:0}.lg-row.open{box-shadow:none;border-width:3px}
+.lg-grp-h,.lg-grp.big .lg-grp-h{font:400 19px/1.1 var(--d);letter-spacing:0;color:var(--ink)}
+.lg-chip{border-width:2px;font-size:15.5px;letter-spacing:0}.lg-chip.on{box-shadow:none}.lg-chip .p{font:400 16px/1 var(--d)}
+.lg-chip .l small{font-size:12.5px;letter-spacing:0}
+.roster-team-block{box-shadow:none}.roster-team-header{background:var(--tc)}.roster-team-name{font:400 38px/1.05 var(--d);text-transform:uppercase;letter-spacing:0}.roster-team-total,.roster-team-total b{color:var(--ink);font-size:15px}
+.rr-tabs button{font:400 20px/1 var(--d);text-transform:uppercase}.rr-tabs button[aria-selected="true"]{box-shadow:none;outline:2px solid var(--ink)}
+.lg-toast,.award-item,.swap-token-card.has-token,.archive-card,.roast-say,.draft-on-clock,.draft-complete{box-shadow:none}
+.btn-primary,.btn-secondary{font-size:17px}
+.hm-h{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+:focus-visible{outline-color:#17110F}

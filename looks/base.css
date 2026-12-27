@@ -1,0 +1,17 @@
+/* Hooks the looks need: text on a bright fill, tags, and colours hardcoded in index.html.
+   Every value falls back to today's, so this file alone changes nothing. */
+.lb-rank,.sh-type,.sh-next-go,.btn-white,.logo-season,.lg-row.on .pt,.lg-tab[aria-selected="true"],.rr-tabs button[aria-selected="true"],
+.lg-chip.on .p,.filter-tab.maria.active,.filter-tab.ryan.active,.filter-tab.josh.active,.filter-tab.erik.active,.sched-type-btn.active,
+.ppv-side.on,.ppv-c,.vault-place i,.script-copy-btn,.lg-toast button,.archive-show-pill,.archive-hof-row.top .archive-hof-rank{color:var(--on,var(--ink))}
+.lb-pace,.ryai-tag{background:var(--tag-bg,var(--ink));color:var(--tag-fg,var(--belt))}
+.lg-row{background:var(--row,#FFFDF8)}
+.lg-row.open{background:var(--card)}
+.lg-chip .p.t2{background:var(--t2,#FCEBD3);color:var(--t2i,#7A4206)}
+.lg-chip .p.t3{background:var(--t3,#FBE0DE);color:var(--t3i,#A3161C)}
+.lg-chip.on .p{background:var(--tc);color:var(--on,var(--ink))}
+.notice{background:var(--notice,#FFF3CC)}
+.wr-bar-wrap,.roster-bar{background:var(--track,#F1E8D8)}
+.lb-bar{background:var(--track,rgba(255,255,255,.75))}
+.lg-toast{background:var(--toast,var(--ink));color:var(--toast-i,var(--bg))}
+.lg-toast button{border-color:currentColor}
+.script-box pre{background:#1A1414}

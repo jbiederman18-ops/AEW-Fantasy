@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap');
+/* FEED ME MORE: the back of a snack bag. Meat-red wrapper, white nutrition panels, fat black rules. */
+:root{--bg:#DE1F26;--card:#FFFFFF;--surface:#F4F4F4;--ink:#000;--text:#000;--muted:#4A4A4A;--line:#B9B9B9;--line-2:#7d7d7d;--border:#000;
+--red:#DE1F26;--ryback:#DE1F26;--belt:#FFD400;--gold:#000;--teal:#00694F;--row:#fff;--tag-bg:#000;--tag-fg:#fff;--track:#E6E6E6;--t2:#fff;--t2i:#000;--t3:#000;--t3i:#fff;--notice:#fff;--toast:#000;--toast-i:#fff;
+--dynamite:#FFD400;--collision:#9CC8FF;--ppv:#FF9CBC;
+--font:'Archivo','Helvetica Neue',Arial,sans-serif;--bd:2px solid #000;--bd-soft:1px solid #000;--r-tag:0px;--r:0px;--r-card:0px;--sh:none;--sh-sm:none}
+header{border:0;background:#DE1F26}
+.logo-aew{color:#fff;font-weight:700}.logo-aew em{font-weight:900;font-size:42px;color:#fff;text-shadow:none;letter-spacing:-.055em;font-stretch:88%}
+.logo-season{transform:rotate(-4deg);border:0;box-shadow:none;border-radius:50%;padding:7px 15px;font-weight:900;letter-spacing:-.02em}
+#syncStatus{background:none;border:0;padding:0;height:15px;color:#fff;letter-spacing:0;text-transform:none;font-size:12.5px}.sync-ok::before{border:0;border-radius:50%;background:#fff}
+nav{border-top:10px solid #000;height:calc(var(--nav-h) + 6px + var(--safe-bottom))}main{bottom:calc(var(--nav-h) + 6px + var(--safe-bottom));padding-top:6px}
+nav button{color:#4a4a4a}nav button.active{font-weight:900}nav button.active::after{top:auto;bottom:4px;left:30%;right:30%;background:#000}
+nav button.nav-log{border-radius:50%;box-shadow:none;border:0;height:66px;margin-top:-24px;background:#FFD400;color:#000}nav button.nav-log.active{color:#000}
+.section-title{color:#fff;font-weight:900;font-size:44px;letter-spacing:-.055em}.section-title span{color:inherit}
+.tab-panel>.hm-sec>.hm-h h2,.sh-sec .hm-h h2,.hm-h h2{font-weight:900;font-size:27px;letter-spacing:-.045em}
+.hm-h{color:#fff}.hm-h small,.hm-h button{color:#fff}.hm-empty,.arch-note{color:#fff}
+/* the home sections become one label each: heading inside the panel */
+#tab-leaderboard .hm-sec{background:#fff;border:2px solid #000;padding:6px 9px 4px}
+#tab-leaderboard .hm-h{color:#000;margin:0;display:block;border-bottom:1px solid #000;padding-bottom:5px}
+#tab-leaderboard .hm-fav .hm-h{display:flex}#tab-leaderboard .hm-h small{color:#000;display:block;text-align:left;font-size:15px;font-weight:500}#tab-leaderboard .hm-h button{color:#000}
+#tab-leaderboard .hm-h h2{font-size:36px;line-height:1}#tab-leaderboard .hm-race .hm-h h2{font-size:clamp(56px,18.4vw,80px);letter-spacing:-.065em;line-height:.92;margin-left:-3px}
+#standingsList{border:0;border-top:12px solid #000;box-shadow:none;padding:0;gap:0}
+.lb-row,.lb-row.first{background:none;border-top:1px solid #000;padding:8px 0;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.lb-rank,.lb-row.first .lb-rank{display:none}.lb-row.first{border:0;border-bottom:7px solid #000;padding:5px 0 10px;align-items:end}.lb-row.first+.lb-row{border:0}
+.lb-name{font-weight:900;font-size:23px;letter-spacing:-.035em}.lb-row.first .lb-name{font-size:42px;letter-spacing:-.055em;line-height:1}
+.lb-name::before{content:'';display:inline-block;width:.6em;height:.6em;background:var(--tc);margin-right:.28em}
+.lb-pts{font-weight:900;font-size:27px;letter-spacing:-.04em}.lb-row.first .lb-pts{font-size:56px;letter-spacing:-.06em;line-height:.9}
+.lb-bar{height:7px;border-radius:0}.lb-bar i{border-radius:0}.lb-sub{color:#000;font-size:14px;font-weight:500}
+.lb-pace{background:none;color:#000;padding:0;text-transform:none;letter-spacing:-.01em;font-size:14px}
+.hm-tonight,.sh-next{background:#FFD400;color:#000;border:0;padding:18px 16px}.hm-show{color:#000;font-weight:900;font-size:35px;letter-spacing:-.055em}
+.hm-kick{color:#000;text-transform:none;letter-spacing:0;font-size:13.5px}.live-tag{background:#DE1F26;color:#fff;letter-spacing:0}.live-tag::before{background:#fff}
+.sh-next-go{background:#000;color:#fff;border:0}
+#hmScorers,#hmNights{border:0;border-top:7px solid #000;padding:0}.bn-row{border-top:1px solid #000}.bn-rank{color:#000;font-weight:500}.bn-row:first-child .bn-rank{color:#000}.bn-name{font-weight:800;font-size:17px;letter-spacing:-.02em}.bn-show{color:#000}
+.fv-team{border:0;background:none;padding:0;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}.fv-team::before,.bn-show::before{content:'';display:inline-block;width:9px;height:9px;border:0;border-radius:0;background:var(--tc);margin-right:6px}
+.bn-pts,.wr-pts,.roster-pts-view,.sh-pts b{font-weight:900;letter-spacing:-.04em}.bn-pts{font-size:23px}
+.chart-header,.wrestler-wrap-header h3,.settings-block h3,.swap-use-section h3{font-weight:900;font-size:28px;letter-spacing:-.05em}
+.chart-card{padding:8px 10px}.chart-header{border-bottom:7px solid #000;padding-bottom:5px}.chart-legend-dot,.wr-dot{border:0;border-radius:0}.chart-bar{border-radius:0}
+.wrestler-wrap-header{border-bottom-width:7px;padding:8px 10px 6px}.wrestler-row{border-top:1px solid #000;padding-inline:10px}.wr-bar-wrap,.wr-bar,.roster-bar{border-radius:0}
+.filter-tab.active,.sh-filter button[aria-pressed="true"]{color:#fff;box-shadow:none}.filter-tab.maria.active,.filter-tab.ryan.active,.filter-tab.josh.active,.filter-tab.erik.active{color:#000;box-shadow:none}
+.sh-row.cur{box-shadow:none;border-width:5px 2px}.sh-name{font-weight:900;letter-spacing:-.04em}.sh-type{letter-spacing:0;font-size:13px}
+.sh-row.future{background:#fff;border:1px solid #000}.sh-row.future .sh-type{border-right:1px solid #000;color:#000}
+.lg-head{background:#fff;border-bottom:10px solid #000}.lg-show{font-weight:900;text-shadow:none;letter-spacing:-.055em;text-transform:none;font-size:34px}.lg-kick{color:#000;text-transform:none;letter-spacing:0;font-size:13px}
+#tab-score{background:#fff}.lg-tab span{font-weight:900}.lg-tab[aria-selected="true"]{box-shadow:none;outline:1px solid #000}
+.lg-sec{color:#000;text-transform:none;letter-spacing:-.03em;font-size:19px;font-weight:900;border-bottom:7px solid #000}
+.lg-list{gap:0}.lg-row{border:0;border-bottom:1px solid #000}.lg-rowbtn{padding:0 4px}.lg-row .pt{font-weight:900}.lg-row.on .pt{border:0;border-radius:0}
+.lg-row.open{border:2px solid #000;box-shadow:none;margin:10px 0}.lg-row.empty{border-style:solid}
+.lg-grp-h,.lg-grp.big .lg-grp-h{color:#000;font-size:15px;font-weight:900;text-transform:none;letter-spacing:-.01em;border-bottom:4px solid #000;padding-bottom:3px}
+.lg-chip{border-width:1px}.lg-chip .p::before{background:#000;width:1px}.lg-chip .p.t1{background:none;color:#000}.lg-chip.on{box-shadow:none;outline:1px solid #000}.lg-chip.on .p.less{background:var(--tc)}
+.rr-tabs button[aria-selected="true"]{box-shadow:none;outline:1px solid #000}
+.roster-team-block{box-shadow:none}.roster-team-header{background:#fff;border-bottom-width:10px;padding:10px 12px}.roster-team-name{font-weight:900;font-size:40px;letter-spacing:-.06em}.roster-team-total{color:#000}.roster-row{border-top:1px solid #000;padding-inline:12px}
+.lg-toast,.award-item,.swap-token-card.has-token,.archive-card,.roast-say,.draft-on-clock,.draft-complete{box-shadow:none}
+.btn-primary{background:#000}
+#tab-leaderboard .hm-fav h2,#tab-leaderboard .hm-nights h2{font-size:27px}#tab-leaderboard .hm-fav .hm-h button{white-space:nowrap}
+h2,h3,.section-title,.chart-header,.roster-team-name,.lg-show,.hm-show{word-spacing:.12em}
+.swap-use-section h3,.settings-block h3{font-size:23px;line-height:1.1}
+:focus-visible{outline-color:#000}
