@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700;800&display=swap');
-@import url('_dark.css');
+@import url('dark.css');
 /* MAIN EVENT: a live broadcast. House lights down, slanted lower thirds, team colour as light. */
 :root{--bg:#0C0B0F;--card:#19171E;--surface:#211E27;--ink:#FFFFFF;--text:#FFFFFF;--muted:#ABA5B5;--line:#2C2833;--line-2:#4A4455;--border:#2C2833;
 --red:#FF2B36;--ryback:#EE1C27;--belt:#FFFFFF;--gold:#FFC65C;--gold-dim:#FFC65C;--teal:#4FE3C5;--on:#0C0B0F;--tag-bg:#0C0B0F;--tag-fg:#fff;

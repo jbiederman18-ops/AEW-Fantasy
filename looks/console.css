@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Chakra+Petch:wght@500;600;700&display=swap');
-@import url('_dark.css');
+@import url('dark.css');
 /* SEASON MODE: the menu of a turn-of-the-millennium wrestling cartridge. Blue steel, bevels, life bars. */
 :root{--bg:#142A78;--card:#1D3A94;--surface:#234AAE;--ink:#fff;--text:#fff;--muted:#BCCBF7;--line:#3556B4;--line-2:#6F8DE0;--border:#3556B4;
 --red:#FF4438;--ryback:#E3241B;--belt:#FFE23B;--gold:#FFE23B;--gold-dim:#FFE23B;--teal:#7DF5D5;--on:#0A1440;--tag-bg:#0A1440;--tag-fg:#FFE23B;--row:#1D3A94;--track:#0A1440;
