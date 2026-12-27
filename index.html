@@ -505,11 +505,14 @@
   .lg-chip .p.t1 { background: var(--surface); color: var(--muted); }
   .lg-chip .p.t2 { background: #FCEBD3; color: #7A4206; }
   .lg-chip .p.t3 { background: #FBE0DE; color: #A3161C; }
+  .lg-chip button { border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .lg-chip .add { flex: 1; min-width: 0; display: flex; align-items: stretch; padding: 0; }
+  .lg-chip .less { flex-direction: column; gap: 2px; line-height: 1; }
+  .lg-chip .less .x { width: 20px; height: 18px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--ink); border-radius: 3px;
+    background: var(--card); color: var(--ink); font-size: 15px; font-weight: 800; }
   .lg-chip.on { background: var(--tct); box-shadow: 3px 3px 0 var(--ink); }
   .lg-chip.on .l { font-weight: 800; }
   .lg-chip.on .p { background: var(--tc); color: var(--ink); }
-  .lg-chip i { position: absolute; top: -9px; right: -7px; min-width: 20px; height: 20px; padding: 0 4px; display: flex; align-items: center; justify-content: center;
-    background: var(--ink); color: var(--bg); border-radius: 4px; font-style: normal; font-size: 11px; font-weight: 800; }
   .lg-foot { position: sticky; bottom: 0; z-index: 3; margin-top: auto; display: flex; align-items: center; gap: 10px;
     padding: 10px 14px; background: var(--ink); color: var(--bg); border-top: 6px solid var(--tc); }
   .lg-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--ok); flex: 0 0 auto; }
@@ -1948,7 +1951,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1227-even-tiles';
+const BUILD_ID = 'b1227-tile-minus';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3979,8 +3982,12 @@ function logRowHTML(team, letter, opts) {
   if (open) html += '<div class="lg-groups">' + LOG_GROUPS.map(g => {
     return `<div class="lg-grp${g.big ? ' big' : ''}"><div class="lg-grp-h">${esc(g.label)}</div><div class="lg-chips">` + g.keys.map(k => {
       const c = counts[k] || 0, p = ACC_BY_KEY[k].pts;
-      return `<button type="button" class="lg-chip${c ? ' on' : ''}" data-k="${k}" aria-label="Add ${escAttr(ACC_BY_KEY[k].label)}, ${p} points${c ? ', logged ' + c : ''}"`
-        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${tileFace(k)}</span><span class="p ${ptsTier(p)}">+${p}</span>${c ? `<i>×${c}</i>` : ''}</button>`;
+      const full = escAttr(ACC_BY_KEY[k].label), stub = `<span class="p ${ptsTier(p)}">+${p}</span>`;
+      // Untouched, the whole tile adds. Once logged, the stub shows the count and takes one off.
+      return `<div class="lg-chip${c ? ' on' : ''}"><button type="button" class="add" data-k="${k}" aria-label="Add ${full}, ${p} points${c ? ', logged ' + c : ''}"`
+        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${tileFace(k)}</span>${c ? '' : stub}</button>`
+        + (c ? `<button type="button" class="p less" data-k="${k}" data-less="1" aria-label="Take one ${full} off" onclick="stepAcc('${team}','${letter}','${k}',-1)">×${c}<span class="x" aria-hidden="true">−</span></button>` : '')
+        + '</div>';
     }).join('') + '</div></div>';
   }).join('') + '</div>';
   return html + '</div>';
@@ -3990,12 +3997,20 @@ function paintLogRow(team, letter) {
   const el = document.getElementById(`lt_${team}_${letter}`);
   if (!el) return;
   const a = document.activeElement;
-  let keep = '';
-  if (a && el.contains(a)) keep = a.dataset.k ? '[data-k="' + a.dataset.k + '"]' : a.dataset.t ? '[data-t="' + a.dataset.t + '"]' : '.lg-rowbtn';
+  let keep = '', alt = '.lg-rowbtn';
+  if (a && el.contains(a) && a.dataset.less) alt = '[data-k="' + a.dataset.k + '"]';
+  // The "logged" tags above the tiles come and go with each tap; hold the tiles
+  // still on screen so the next tap lands where the finger already is.
+  const tiles = el.querySelector('.lg-groups'), wasAt = tiles ? tiles.getBoundingClientRect().top : null;
+  if (a && el.contains(a)) keep = a.dataset.less ? '[data-less][data-k="' + a.dataset.k + '"]' : a.dataset.k ? '[data-k="' + a.dataset.k + '"]' : a.dataset.t ? '[data-t="' + a.dataset.t + '"]' : '.lg-rowbtn';
   el.outerHTML = logRowHTML(team, letter, { found: el.classList.contains('found') });
+  if (wasAt !== null) {
+    const now = document.querySelector(`#lt_${team}_${letter} .lg-groups`), m = document.querySelector('main');
+    if (now && m) m.scrollTop += now.getBoundingClientRect().top - wasAt;
+  }
   if (keep) {
     const n = document.getElementById(`lt_${team}_${letter}`);
-    const f = n && (n.querySelector(keep) || n.querySelector('.lg-rowbtn'));
+    const f = n && (n.querySelector(keep) || n.querySelector(alt));
     if (f) f.focus({ preventScroll: true });
   }
 }
