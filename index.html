@@ -486,7 +486,9 @@
   .lg-grp.big .lg-grp-h { color: var(--ryback); }
   .lg-none { padding: 28px 8px; text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); }
   /* ticket stubs: label + a torn-off points stub; quiet until logged */
-  .lg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
+  /* Every tile is the same height: one line plus a note, or a two-line name. Labels are sized
+     to fit that at 360px wide in the real font, so check there before lengthening one. */
+  .lg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); grid-auto-rows: 50px; gap: 7px; }
   .lg-chip { position: relative; display: flex; align-items: stretch; min-height: 46px; padding: 0; cursor: pointer; text-align: left;
     background: var(--card); color: var(--ink); border: var(--bd); border-radius: 0; box-shadow: none;
     font: 700 14px/1.15 var(--font); touch-action: manipulation; transition: transform .06s, box-shadow .06s; }
@@ -503,11 +505,14 @@
   .lg-chip .p.t1 { background: var(--surface); color: var(--muted); }
   .lg-chip .p.t2 { background: #FCEBD3; color: #7A4206; }
   .lg-chip .p.t3 { background: #FBE0DE; color: #A3161C; }
+  .lg-chip button { border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .lg-chip .add { flex: 1; min-width: 0; display: flex; align-items: stretch; padding: 0; }
+  .lg-chip .less { flex-direction: column; gap: 2px; line-height: 1; }
+  .lg-chip .less .x { width: 20px; height: 18px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--ink); border-radius: 3px;
+    background: var(--card); color: var(--ink); font-size: 15px; font-weight: 800; }
   .lg-chip.on { background: var(--tct); box-shadow: 3px 3px 0 var(--ink); }
   .lg-chip.on .l { font-weight: 800; }
   .lg-chip.on .p { background: var(--tc); color: var(--ink); }
-  .lg-chip i { position: absolute; top: -9px; right: -7px; min-width: 20px; height: 20px; padding: 0 4px; display: flex; align-items: center; justify-content: center;
-    background: var(--ink); color: var(--bg); border-radius: 4px; font-style: normal; font-size: 11px; font-weight: 800; }
   .lg-foot { position: sticky; bottom: 0; z-index: 3; margin-top: auto; display: flex; align-items: center; gap: 10px;
     padding: 10px 14px; background: var(--ink); color: var(--bg); border-top: 6px solid var(--tc); }
   .lg-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--ok); flex: 0 0 auto; }
@@ -531,7 +536,7 @@
   @media (max-width: 899px) {
     body.log-mode main { padding-top: 0 !important; }
     body.log-mode #tab-score.active { margin-top: 0; }
-    body.log-mode .lg-list { padding-bottom: 36px; }
+    body.log-mode .lg-list { padding: 12px 12px 36px 10px; }
     body.log-mode .lg-foot { display: none; }
     body.log-mode .lg-substatus { display: flex; align-items: center; gap: 6px; margin-top: 3px; min-width: 0;
       font-size: 11.5px; font-weight: 700; color: var(--muted); }
@@ -542,12 +547,14 @@
     /* taps confirm at the bottom, out of the way of the chips you're hitting */
     body.log-mode .lg-toast { top: auto; bottom: calc(var(--nav-h) + var(--safe-bottom) + 30px); }
     /* chips: two even columns instead of ragged rows */
-    .lg-groups { gap: 10px; padding: 10px 10px 12px; }
+    .lg-groups { gap: 10px; padding: 10px 8px 12px; }
     .lg-grp-h { margin-bottom: 5px; }
-    .lg-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .lg-chip { min-height: 46px; font-size: 14px; }
+    .lg-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lg-chip { font-size: clamp(11.5px, 3.5vw, 14px); letter-spacing: -0.015em; }
+    .lg-chip .l small { font-size: clamp(9.5px, 2.9vw, 11.5px); }
+    .lg-chip .p { min-width: 0; width: 36px; padding: 0 0 0 2px; font-size: 13.5px; }
     .lg-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* no half-empty last row */
-    .lg-chip .l { padding: 5px 8px; }
+    .lg-chip .l { padding: 0 2px 0 7px; }
   }
   .lg-undo:disabled { opacity: 0.35; cursor: default; }
 
@@ -1944,7 +1951,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1227-log-steady-3';
+const BUILD_ID = 'b1227-tile-minus';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3498,7 +3505,7 @@ const TILE_FACES = {
   squashJobber:  ['Squash A Jobber', 'Or Collects Cash'],
   squashNotable: ['Squash A Name', 'Not Shawn Dean'],
   promoLive:     ['Live Promo'],
-  promoBack:     ['Backstage Promo', 'Or Watches Little TV'],
+  promoBack:     ['Backstage Promo', 'Or Little TV'],
   respect:       ['Show Of Respect', 'Or Gets His Shit In'],
   brawl:         ['Pull-Apart Brawl', 'Or Beats Up Security'],
   stunt:         ['Big Stunt', 'Non-Ring Prop'],
@@ -3975,8 +3982,12 @@ function logRowHTML(team, letter, opts) {
   if (open) html += '<div class="lg-groups">' + LOG_GROUPS.map(g => {
     return `<div class="lg-grp${g.big ? ' big' : ''}"><div class="lg-grp-h">${esc(g.label)}</div><div class="lg-chips">` + g.keys.map(k => {
       const c = counts[k] || 0, p = ACC_BY_KEY[k].pts;
-      return `<button type="button" class="lg-chip${c ? ' on' : ''}" data-k="${k}" aria-label="Add ${escAttr(ACC_BY_KEY[k].label)}, ${p} points${c ? ', logged ' + c : ''}"`
-        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${tileFace(k)}</span><span class="p ${ptsTier(p)}">+${p}</span>${c ? `<i>×${c}</i>` : ''}</button>`;
+      const full = escAttr(ACC_BY_KEY[k].label), stub = `<span class="p ${ptsTier(p)}">+${p}</span>`;
+      // Untouched, the whole tile adds. Once logged, the stub shows the count and takes one off.
+      return `<div class="lg-chip${c ? ' on' : ''}"><button type="button" class="add" data-k="${k}" aria-label="Add ${full}, ${p} points${c ? ', logged ' + c : ''}"`
+        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${tileFace(k)}</span>${c ? '' : stub}</button>`
+        + (c ? `<button type="button" class="p less" data-k="${k}" data-less="1" aria-label="Take one ${full} off" onclick="stepAcc('${team}','${letter}','${k}',-1)">×${c}<span class="x" aria-hidden="true">−</span></button>` : '')
+        + '</div>';
     }).join('') + '</div></div>';
   }).join('') + '</div>';
   return html + '</div>';
@@ -3986,12 +3997,20 @@ function paintLogRow(team, letter) {
   const el = document.getElementById(`lt_${team}_${letter}`);
   if (!el) return;
   const a = document.activeElement;
-  let keep = '';
-  if (a && el.contains(a)) keep = a.dataset.k ? '[data-k="' + a.dataset.k + '"]' : a.dataset.t ? '[data-t="' + a.dataset.t + '"]' : '.lg-rowbtn';
+  let keep = '', alt = '.lg-rowbtn';
+  if (a && el.contains(a) && a.dataset.less) alt = '[data-k="' + a.dataset.k + '"]';
+  // The "logged" tags above the tiles come and go with each tap; hold the tiles
+  // still on screen so the next tap lands where the finger already is.
+  const tiles = el.querySelector('.lg-groups'), wasAt = tiles ? tiles.getBoundingClientRect().top : null;
+  if (a && el.contains(a)) keep = a.dataset.less ? '[data-less][data-k="' + a.dataset.k + '"]' : a.dataset.k ? '[data-k="' + a.dataset.k + '"]' : a.dataset.t ? '[data-t="' + a.dataset.t + '"]' : '.lg-rowbtn';
   el.outerHTML = logRowHTML(team, letter, { found: el.classList.contains('found') });
+  if (wasAt !== null) {
+    const now = document.querySelector(`#lt_${team}_${letter} .lg-groups`), m = document.querySelector('main');
+    if (now && m) m.scrollTop += now.getBoundingClientRect().top - wasAt;
+  }
   if (keep) {
     const n = document.getElementById(`lt_${team}_${letter}`);
-    const f = n && (n.querySelector(keep) || n.querySelector('.lg-rowbtn'));
+    const f = n && (n.querySelector(keep) || n.querySelector(alt));
     if (f) f.focus({ preventScroll: true });
   }
 }
