@@ -463,6 +463,8 @@
   .lg-rowbtn { all: unset; box-sizing: border-box; width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
     cursor: pointer; color: var(--ink); border-radius: 6px; }
   .lg-rowbtn:focus-visible { outline: 3px solid var(--ryback); outline-offset: -3px; }
+  /* touch screens: the open card is highlight enough, no focus ring on the name */
+  @media (hover: none) { .lg-row.open .lg-rowbtn:focus-visible { outline: none; } }
   .lg-row .sl { flex: none; width: 16px; text-align: center; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
   .lg-row .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .lg-row .nm b { font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1942,7 +1944,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1227-log-steady';
+const BUILD_ID = 'b1227-log-steady-2';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3492,19 +3494,19 @@ const TILE_LABELS = {
 const TILE_FACES = {
   main:          ['Main event'],
   loss:          ['Loss', 'televised match'],
-  timelimit:     ['Draw / DQ', 'time limit draw'],
+  timelimit:     ['Draw / DQ'],
   squashJobber:  ['Squash a jobber', 'or collects cash'],
   squashNotable: ['Squash a name', 'not Shawn Dean'],
-  promoLive:     ['Live promo', 'in front of the crowd'],
+  promoLive:     ['Live promo'],
   promoBack:     ['Backstage promo', 'or watches little TV'],
   respect:       ['Show of respect', 'or gets his shit in'],
   brawl:         ['Pull-apart brawl', 'or beats up security'],
   stunt:         ['Big stunt', 'with a non-ring prop'],
   fluid:         ['Fluid leak', 'or five-star classic'],
   aewTitle:      ['AEW title win'],
-  thirdTitle:    ['Other title win', '3rd-party belt'],
-  defAew:        ['AEW defense', 'keeps an AEW title'],
-  defThird:      ['Other defense', '3rd-party belt'],
+  thirdTitle:    ['3rd party title win'],
+  defAew:        ['AEW title defense'],
+  defThird:      ['3rd party title defense'],
   faceheel:      ['Face / heel turn'],
   writtenoff:    ['Written off TV', 'or returns / unmasks'],
 };
