@@ -16,11 +16,11 @@
   initFromBackend = async () => { normalizeRosters(); renderAll(); setSyncStatus('Live', 'ok'); };
   resync = async () => {}; checkBackend = async () => {}; runBackupNow = async () => {}; postBackup = async () => {};
   deliverScoreDelta = async () => {}; dbSet = async () => {};
-  const LOOKS = ['now','studio','satdesk','satmorning','saturday'];
+  const LOOKS = ['now','satdesk','satdesk-segments','satdesk-board'];
   const setLook = k => { if (!LOOKS.includes(k)) return; const l = document.getElementById('look'); if (k === 'now') l.removeAttribute('href'); else l.href = k + '.css'; };
   setLook(location.hash.slice(1));
   addEventListener('message', e => { if (e.source !== parent) return; const d = e.data || {}; if (d.look) setLook(d.look);
     if (d.tab && d.tab !== currentTabName && document.getElementById('tab-' + d.tab)) { quiet = true; switchTab(d.tab); quiet = false; } });
-  let quiet = false; const orig = switchTab;
-  switchTab = function (n) { if (!quiet && parent !== window) parent.postMessage({ tab: n }, '*'); return orig(n); };
+  let quiet = false, seen = false; const orig = switchTab;
+  switchTab = function (n) { if (!quiet && parent !== window) parent.postMessage({ tab: n }, '*'); const r = orig(n); if (n === 'score' && !seen) { seen = true; const l = LETTERS.find(x => Object.keys(rowCounts('maria', x)).length) || 'a'; openLogSheet('maria', l); document.activeElement.blur(); } return r; };
 }
