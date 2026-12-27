@@ -1944,7 +1944,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1227-log-steady-2';
+const BUILD_ID = 'b1227-log-steady-3';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3476,39 +3476,39 @@ function filterWrestlers(team, btn) {
 // as before — only the taps made here, merged onto the server's copy by
 // transaction — so two phones logging the same show both land.
 const LOG_GROUPS = [
-  { label: 'In the ring', keys: ['win', 'main', 'loss', 'timelimit', 'squashJobber', 'squashNotable'] },
-  { label: 'On the mic',  keys: ['promoLive', 'promoBack', 'respect'] },
+  { label: 'In The Ring', keys: ['win', 'main', 'loss', 'timelimit', 'squashJobber', 'squashNotable'] },
+  { label: 'On The Mic',  keys: ['promoLive', 'promoBack', 'respect'] },
   { label: 'Chaos',       keys: ['runin', 'brawl', 'stunt', 'fluid'] },
-  { label: 'Big moments', big: true, keys: ['aewTitle', 'thirdTitle', 'defAew', 'defThird', 'faceheel', 'writtenoff'] },
+  { label: 'Big Moments', big: true, keys: ['aewTitle', 'thirdTitle', 'defAew', 'defThird', 'faceheel', 'writtenoff'] },
 ];
 const TILE_LABELS = {
-  win: 'Win', main: 'Main event', loss: 'TV loss', timelimit: 'Draw / DQ',
-  squashJobber: 'Squash (jobber)', squashNotable: 'Squash (notable)',
-  promoLive: 'Live promo', promoBack: 'Backstage promo', respect: 'Respect / shit in',
-  runin: 'Run-in', brawl: 'Pull Apart/Guard Beatdown', stunt: 'Prop stunt', fluid: 'Fluid / 5★',
-  aewTitle: 'AEW title win', thirdTitle: '3rd-party title win', defAew: 'AEW title defense', defThird: '3rd-party defense',
-  faceheel: 'Face / heel turn', writtenoff: 'Written off / Return / Unmask',
+  win: 'Win', main: 'Main Event', loss: 'TV Loss', timelimit: 'Draw / DQ',
+  squashJobber: 'Squash (Jobber)', squashNotable: 'Squash (Notable)',
+  promoLive: 'Live Promo', promoBack: 'Backstage Promo', respect: 'Respect / Shit In',
+  runin: 'Run-In', brawl: 'Pull Apart/Guard Beatdown', stunt: 'Prop Stunt', fluid: 'Fluid / 5★',
+  aewTitle: 'AEW Title Win', thirdTitle: '3rd Party Title Win', defAew: 'AEW Title Defense', defThird: '3rd Party Title Defense',
+  faceheel: 'Face / Heel Turn', writtenoff: 'Written Off / Return / Unmask',
 };
 // What a tile says: a short name, plus whatever else the same points cover, so
 // every line of the scoring rules can be found on the card.
 const TILE_FACES = {
-  main:          ['Main event'],
-  loss:          ['Loss', 'televised match'],
+  main:          ['Main Event'],
+  loss:          ['Loss', 'Televised Match'],
   timelimit:     ['Draw / DQ'],
-  squashJobber:  ['Squash a jobber', 'or collects cash'],
-  squashNotable: ['Squash a name', 'not Shawn Dean'],
-  promoLive:     ['Live promo'],
-  promoBack:     ['Backstage promo', 'or watches little TV'],
-  respect:       ['Show of respect', 'or gets his shit in'],
-  brawl:         ['Pull-apart brawl', 'or beats up security'],
-  stunt:         ['Big stunt', 'with a non-ring prop'],
-  fluid:         ['Fluid leak', 'or five-star classic'],
-  aewTitle:      ['AEW title win'],
-  thirdTitle:    ['3rd party title win'],
-  defAew:        ['AEW title defense'],
-  defThird:      ['3rd party title defense'],
-  faceheel:      ['Face / heel turn'],
-  writtenoff:    ['Written off TV', 'or returns / unmasks'],
+  squashJobber:  ['Squash A Jobber', 'Or Collects Cash'],
+  squashNotable: ['Squash A Name', 'Not Shawn Dean'],
+  promoLive:     ['Live Promo'],
+  promoBack:     ['Backstage Promo', 'Or Watches Little TV'],
+  respect:       ['Show Of Respect', 'Or Gets His Shit In'],
+  brawl:         ['Pull-Apart Brawl', 'Or Beats Up Security'],
+  stunt:         ['Big Stunt', 'Non-Ring Prop'],
+  fluid:         ['Fluid Leak', 'Or Five-Star Classic'],
+  aewTitle:      ['AEW Title Win'],
+  thirdTitle:    ['3rd Party Title Win'],
+  defAew:        ['AEW Title Defense'],
+  defThird:      ['3rd Party Title Defense'],
+  faceheel:      ['Face / Heel Turn'],
+  writtenoff:    ['Written Off TV', 'Or Returns / Unmasks'],
 };
 function tileFace(k) {
   const f = TILE_FACES[k] || [TILE_LABELS[k]];
