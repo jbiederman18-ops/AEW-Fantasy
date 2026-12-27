@@ -16,7 +16,7 @@
   initFromBackend = async () => { normalizeRosters(); renderAll(); setSyncStatus('Live', 'ok'); };
   resync = async () => {}; checkBackend = async () => {}; runBackupNow = async () => {}; postBackup = async () => {};
   deliverScoreDelta = async () => {}; dbSet = async () => {};
-  const LOOKS = ['now','studio','tron','saturday','chat','goodsport','easy'];
+  const LOOKS = ['now','studio','satdesk','satmorning','saturday'];
   const setLook = k => { if (!LOOKS.includes(k)) return; const l = document.getElementById('look'); if (k === 'now') l.removeAttribute('href'); else l.href = k + '.css'; };
   setLook(location.hash.slice(1));
   addEventListener('message', e => { if (e.source !== parent) return; const d = e.data || {}; if (d.look) setLook(d.look);
