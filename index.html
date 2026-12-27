@@ -454,11 +454,6 @@
   .lg-switch-txt b { font-size: 12.5px; font-weight: 700; }
   .lg-switch-txt span { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .lg-switch[aria-checked="false"] .lg-switch-txt span { color: var(--muted); }
-  .lg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 12px 14px 4px; }
-  .lg-col { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 800; color: var(--tci);
-    border-bottom: 3px solid var(--tc); padding-bottom: 4px; }
-  .lg-col span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
-  /* the roster as one column: tap a wrestler, their buttons open underneath */
   .lg-list { padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 7px; }
   .lg-sec { display: flex; justify-content: space-between; gap: 6px; margin: 10px 2px 2px; padding-bottom: 4px; border-bottom: 3px solid var(--tc);
     font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tci); }
@@ -468,6 +463,8 @@
   .lg-rowbtn { all: unset; box-sizing: border-box; width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
     cursor: pointer; color: var(--ink); border-radius: 6px; }
   .lg-rowbtn:focus-visible { outline: 3px solid var(--ryback); outline-offset: -3px; }
+  /* touch screens: the open card is highlight enough, no focus ring on the name */
+  @media (hover: none) { .lg-row.open .lg-rowbtn:focus-visible { outline: none; } }
   .lg-row .sl { flex: none; width: 16px; text-align: center; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
   .lg-row .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .lg-row .nm b { font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -484,26 +481,18 @@
   .lg-tag .x { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor;
     border-radius: 3px; font-size: 14px; font-weight: 800; line-height: 1; opacity: 0.55; }
   .lg-tag:active .x { opacity: 1; }
-  .lg-groups { display: flex; flex-direction: column; gap: 13px; padding: 12px 12px 16px; border-top: 2px dashed var(--line); }
+  .lg-groups { display: flex; flex-direction: column; gap: 13px; padding: 12px 12px 16px; }
   .lg-grp-h { margin-bottom: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .lg-grp.big .lg-grp-h { color: var(--ryback); }
-  /* ticket stubs: label + a torn-off points stub; quiet until logged */
-  .lg-grp-tog { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-    padding: 0 10px; background: var(--bg); border: var(--bd-soft);
-    font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .lg-grp.big .lg-grp-tog { color: var(--ryback); }
-  .lg-grp .lg-grp-tog { margin-bottom: 0; }
-  .lg-grp .lg-grp-tog[aria-expanded="true"] { margin-bottom: 7px; }
-  .lg-grp-tog:disabled { cursor: default; }
-  .lg-grp-tog:focus-visible { outline: 3px solid var(--ryback); outline-offset: 2px; }
   .lg-none { padding: 28px 8px; text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); }
-  .lg-grp-meta { font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--muted); }
+  /* ticket stubs: label + a torn-off points stub; quiet until logged */
   .lg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
   .lg-chip { position: relative; display: flex; align-items: stretch; min-height: 46px; padding: 0; cursor: pointer; text-align: left;
     background: var(--card); color: var(--ink); border: var(--bd); border-radius: 0; box-shadow: none;
     font: 700 14px/1.15 var(--font); touch-action: manipulation; transition: transform .06s, box-shadow .06s; }
   .lg-chip:active { transform: translate(2px, 2px); box-shadow: none; }
-  .lg-chip .l { flex: 1; min-width: 0; display: flex; align-items: center; padding: 6px 9px; }
+  .lg-chip .l { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 9px; }
+  .lg-chip .l small { font-size: 11.5px; font-weight: 600; line-height: 1.15; color: var(--muted); }
   /* The torn-edge divider is drawn as a gradient strip, not a dashed border: dashed borders
      on a fractionally-positioned flex item get snapped away by some engines (iOS Safari),
      so the line vanished on some tiles. A background strip always paints. */
@@ -529,39 +518,35 @@
   .lg-undo { height: 44px; padding: 0 14px; border: 2px solid var(--bg); border-radius: var(--r); background: transparent; color: var(--bg);
     font: 800 14px var(--font); cursor: pointer; white-space: nowrap; }
   /* the open wrestler's head: name + save dot + undo, sticks while you log them */
-  .lg-rowhead { display: flex; align-items: center; gap: 6px; padding-right: 8px; background: var(--card); border-radius: 0; }
+  .lg-rowhead { display: flex; align-items: center; gap: 6px; padding-right: 8px; background: var(--card); border-bottom: var(--bd); }
   .lg-rowhead .lg-rowbtn { flex: 1; min-width: 0; }
   .lg-rowhead .lg-dot { border: 1.5px solid var(--ink); }
   .lg-undo-mini { flex: none; width: 44px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer;
     background: var(--bg); color: var(--ink); border: var(--bd); border-radius: 0; font: 800 20px/1 var(--font); }
-  .lg-undo-mini:disabled { opacity: 0.3; cursor: default; }
+  .lg-undo-mini svg { width: 20px; height: 20px; }
+  .lg-undo-mini:disabled { display: none; }   /* nothing to undo yet: no button */
   .lg-substatus { display: none; }
-  /* ── LOG MODE on phones: header and tab bar slide away while you scroll down,
-     come back when you scroll up. main runs edge to edge underneath them, so
-     hiding them never shifts the content. ── */
+  /* ── LOG MODE on phones: header and tab bar stay put like on every other tab;
+     only the roster scrolls, with the open wrestler's name pinned on top. ── */
   @media (max-width: 899px) {
-    header, nav { transition: transform .22s ease; }
-    body.log-mode main { top: var(--safe-top); bottom: 0; padding-top: 0 !important; }
-    body.log-mode #tab-score.active { margin-top: 0; padding-top: var(--header-h); }
-    body.log-mode .lg-list { padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 24px); }
+    body.log-mode main { padding-top: 0 !important; }
+    body.log-mode #tab-score.active { margin-top: 0; }
+    body.log-mode .lg-list { padding-bottom: 36px; }
     body.log-mode .lg-foot { display: none; }
     body.log-mode .lg-substatus { display: flex; align-items: center; gap: 6px; margin-top: 3px; min-width: 0;
       font-size: 11.5px; font-weight: 700; color: var(--muted); }
     body.log-mode .lg-substatus .lg-dot { width: 8px; height: 8px; border: 1.5px solid var(--ink); }
     body.log-mode .lg-substatus .lg-status { color: var(--muted); font-size: 11.5px; }
-    body.log-mode .lg-row { scroll-margin: calc(var(--header-h) + 8px) 0 calc(var(--nav-h) + var(--safe-bottom) + 12px); }
-    body.log-mode .lg-row.open > .lg-rowhead { position: sticky; z-index: 4; top: var(--header-h); transition: top .22s ease; }
-    body.log-mode.chrome-hide header { transform: translateY(-100%); }
-    body.log-mode.chrome-hide nav { transform: translateY(calc(100% + 28px)); }
-    body.log-mode.chrome-hide .lg-row.open > .lg-rowhead { top: 0; box-shadow: 0 2px 0 var(--ink); border-radius: 0; }
+    body.log-mode .lg-row { scroll-margin: 8px 0 28px; }
+    body.log-mode .lg-row.open > .lg-rowhead { position: sticky; z-index: 4; top: 0; }
     /* taps confirm at the bottom, out of the way of the chips you're hitting */
-    body.log-mode .lg-toast { top: auto; bottom: calc(var(--nav-h) + var(--safe-bottom) + 30px); transition: opacity .18s, transform .18s, bottom .22s ease; }
-    body.log-mode.chrome-hide .lg-toast { bottom: calc(var(--safe-bottom) + 12px); }
+    body.log-mode .lg-toast { top: auto; bottom: calc(var(--nav-h) + var(--safe-bottom) + 30px); }
     /* chips: two even columns instead of ragged rows */
     .lg-groups { gap: 10px; padding: 10px 10px 12px; }
     .lg-grp-h { margin-bottom: 5px; }
     .lg-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .lg-chip { min-height: 46px; font-size: 14px; }
+    .lg-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* no half-empty last row */
     .lg-chip .l { padding: 5px 8px; }
   }
   .lg-undo:disabled { opacity: 0.35; cursor: default; }
@@ -1162,7 +1147,6 @@
     .sh-row:hover, .hm-tonight:hover, .sh-next:hover { transform: translate(-1px, -1px); }
     .lg-chip:hover { background: var(--bg); }
     .lg-chip.on:hover { background: var(--tct); filter: brightness(0.97); }
-    .lg-grp-tog:not(:disabled):hover { color: var(--ink); }
     .lg-tag:hover .x { opacity: 1; }
     .sheet-item:hover { background: var(--bg); }
     .btn-primary:hover, .draft-pick-btn:hover { filter: brightness(1.06); }
@@ -1383,12 +1367,11 @@
         </button>
       </div>
     </div>
-    <div class="lg-cols" id="lgCols" hidden></div>
     <div class="lg-list" id="logGrid"></div>
     <div class="lg-foot">
       <span class="lg-dot" id="logDot"></span>
       <span class="lg-status" id="logStatus">Saved for everyone</span>
-      <button type="button" class="lg-undo" id="undoTapBtn" onclick="undoTap()" disabled>↶ Undo last</button>
+      <button type="button" class="lg-undo" id="undoTapBtn" onclick="undoTap()" disabled>Undo last</button>
     </div>
   </div>
 
@@ -1961,7 +1944,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1227-main-event-icon';
+const BUILD_ID = 'b1227-log-steady-3';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3493,23 +3476,44 @@ function filterWrestlers(team, btn) {
 // as before — only the taps made here, merged onto the server's copy by
 // transaction — so two phones logging the same show both land.
 const LOG_GROUPS = [
-  { label: 'In the ring', keys: ['win', 'main', 'loss', 'timelimit', 'squashJobber', 'squashNotable'] },
-  { label: 'On the mic',  keys: ['promoLive', 'promoBack', 'respect'] },
-  { label: 'Chaos',       fold: true, keys: ['runin', 'brawl', 'stunt', 'fluid'] },
-  { label: 'Big moments', big: true, fold: true, keys: ['aewTitle', 'thirdTitle', 'defAew', 'defThird', 'faceheel', 'writtenoff'] },
+  { label: 'In The Ring', keys: ['win', 'main', 'loss', 'timelimit', 'squashJobber', 'squashNotable'] },
+  { label: 'On The Mic',  keys: ['promoLive', 'promoBack', 'respect'] },
+  { label: 'Chaos',       keys: ['runin', 'brawl', 'stunt', 'fluid'] },
+  { label: 'Big Moments', big: true, keys: ['aewTitle', 'thirdTitle', 'defAew', 'defThird', 'faceheel', 'writtenoff'] },
 ];
 const TILE_LABELS = {
-  win: 'Win', main: 'Main event', loss: 'TV loss', timelimit: 'Draw / DQ',
-  squashJobber: 'Squash (jobber)', squashNotable: 'Squash (notable)',
-  promoLive: 'Live promo', promoBack: 'Backstage promo', respect: 'Gets his shit in',
-  runin: 'Run-in', brawl: 'Pull Apart/Guard Beatdown', stunt: 'Prop stunt', fluid: 'Fluid / 5★',
-  aewTitle: 'AEW title win', thirdTitle: '3rd-party title win', defAew: 'AEW title defense', defThird: '3rd-party defense',
-  faceheel: 'Face / heel turn', writtenoff: 'Written off / Return / Unmask',
+  win: 'Win', main: 'Main Event', loss: 'TV Loss', timelimit: 'Draw / DQ',
+  squashJobber: 'Squash (Jobber)', squashNotable: 'Squash (Notable)',
+  promoLive: 'Live Promo', promoBack: 'Backstage Promo', respect: 'Respect / Shit In',
+  runin: 'Run-In', brawl: 'Pull Apart/Guard Beatdown', stunt: 'Prop Stunt', fluid: 'Fluid / 5★',
+  aewTitle: 'AEW Title Win', thirdTitle: '3rd Party Title Win', defAew: 'AEW Title Defense', defThird: '3rd Party Title Defense',
+  faceheel: 'Face / Heel Turn', writtenoff: 'Written Off / Return / Unmask',
 };
-// Folded groups (Chaos, Big moments) open on tap; a group with anything
-// logged for the open wrestler always shows.
-const logGrpOpen = {};
-function toggleLogGrp(label, team, letter) { logGrpOpen[label] = !logGrpOpen[label]; paintLogRow(team, letter); }
+// What a tile says: a short name, plus whatever else the same points cover, so
+// every line of the scoring rules can be found on the card.
+const TILE_FACES = {
+  main:          ['Main Event'],
+  loss:          ['Loss', 'Televised Match'],
+  timelimit:     ['Draw / DQ'],
+  squashJobber:  ['Squash A Jobber', 'Or Collects Cash'],
+  squashNotable: ['Squash A Name', 'Not Shawn Dean'],
+  promoLive:     ['Live Promo'],
+  promoBack:     ['Backstage Promo', 'Or Watches Little TV'],
+  respect:       ['Show Of Respect', 'Or Gets His Shit In'],
+  brawl:         ['Pull-Apart Brawl', 'Or Beats Up Security'],
+  stunt:         ['Big Stunt', 'Non-Ring Prop'],
+  fluid:         ['Fluid Leak', 'Or Five-Star Classic'],
+  aewTitle:      ['AEW Title Win'],
+  thirdTitle:    ['3rd Party Title Win'],
+  defAew:        ['AEW Title Defense'],
+  defThird:      ['3rd Party Title Defense'],
+  faceheel:      ['Face / Heel Turn'],
+  writtenoff:    ['Written Off TV', 'Or Returns / Unmasks'],
+};
+function tileFace(k) {
+  const f = TILE_FACES[k] || [TILE_LABELS[k]];
+  return esc(f[0]) + (f[1] ? `<small>${esc(f[1])}</small>` : '');
+}
 // Points stub colour: small / mid / big swings.
 function ptsTier(p) { return p >= 12 ? 't3' : p >= 6 ? 't2' : 't1'; }
 const LOG_AUTOSAVE_MS = 900;
@@ -3701,7 +3705,7 @@ function stepAcc(team, letter, key, delta, fromUndo) {
   const a = ACC_BY_KEY[key];
   const who = slotNameFor(team, letter) || letter.toUpperCase();
   const d = next - before;
-  if (fromUndo) logToast('↶', 'Undid ' + TILE_LABELS[key] + ' · ' + who, false);
+  if (fromUndo) logToast('−', 'Undid ' + TILE_LABELS[key] + ' · ' + who, false);
   else logToast((d > 0 ? '+' : '−') + a.pts, TILE_LABELS[key] + ' · ' + who + (next ? ' · now ×' + next : ''), true);
   setDirty(true);
   scheduleAutosave();
@@ -3944,6 +3948,8 @@ function rowCounts(team, letter) {
   if (cell) for (const a of ACCOMPLISHMENTS) { const c = getCount(cell, a.key); if (c) out[a.key] = c; }
   return out;
 }
+// Drawn, not typed: the ↶ character falls back to a hairline glyph on iPhones.
+const UNDO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3"></path></svg>';
 const LOG_KEY_ORDER = LOG_GROUPS.flatMap(g => g.keys);
 function logRowHTML(team, letter, opts) {
   const o = opts || {};
@@ -3960,25 +3966,18 @@ function logRowHTML(team, letter, opts) {
     + `<span class="sl">${letter}</span><span class="nm"><b>${esc(name)}</b>${o.found ? `<small>${esc(teamTag(team))}</small>` : ''}</span>`
     + `<span class="pt">${pts ? '+' + pts : ''}</span></button>`
     + (open ? `<span class="lg-dot ${logStatusCls}" aria-hidden="true"></span>`
-      + `<button type="button" class="lg-undo-mini" aria-label="Undo last" onclick="undoTap()"${tapLog.length ? '' : ' disabled'}>↶</button></div>` : '');
+      + `<button type="button" class="lg-undo-mini" aria-label="Undo last" onclick="undoTap()"${tapLog.length ? '' : ' disabled'}>${UNDO_SVG}</button></div>` : '');
   if (open && logged.length) html += '<div class="lg-tags">' + logged.map(k => {
     const lbl = TILE_LABELS[k], c = counts[k];
     return `<button type="button" class="lg-tag" data-t="${k}" aria-label="Take one ${escAttr(lbl)} off" onclick="stepAcc('${team}','${letter}','${k}',-1)">`
       + `${esc(lbl)} <b>+${ACC_BY_KEY[k].pts}${c > 1 ? ' ×' + c : ''}</b><span class="x" aria-hidden="true">−</span></button>`;
   }).join('') + '</div>';
   if (open) html += '<div class="lg-groups">' + LOG_GROUPS.map(g => {
-    const n = g.keys.filter(k => counts[k]).length;
-    const shown = !g.fold || n > 0 || !!logGrpOpen[g.label];
-    const head = g.fold
-      ? `<button type="button" class="lg-grp-h lg-grp-tog" data-t="grp_${g.label.replace(/\W/g, '')}" aria-expanded="${shown}"${n ? ' disabled' : ''}`
-        + ` onclick="toggleLogGrp('${g.label}','${team}','${letter}')"><span>${esc(g.label)}</span>`
-        + `<span class="lg-grp-meta">${n ? n + ' logged' : shown ? '−' : g.keys.length + ' options +'}</span></button>`
-      : `<div class="lg-grp-h">${esc(g.label)}</div>`;
-    return `<div class="lg-grp${g.big ? ' big' : ''}">` + head + (shown ? '<div class="lg-chips">' + g.keys.map(k => {
-      const lbl = TILE_LABELS[k], c = counts[k] || 0, p = ACC_BY_KEY[k].pts;
-      return `<button type="button" class="lg-chip${c ? ' on' : ''}" data-k="${k}" aria-label="Add ${escAttr(lbl)}, ${p} points${c ? ', logged ' + c : ''}"`
-        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${esc(lbl)}</span><span class="p ${ptsTier(p)}">+${p}</span>${c ? `<i>×${c}</i>` : ''}</button>`;
-    }).join('') + '</div>' : '') + '</div>';
+    return `<div class="lg-grp${g.big ? ' big' : ''}"><div class="lg-grp-h">${esc(g.label)}</div><div class="lg-chips">` + g.keys.map(k => {
+      const c = counts[k] || 0, p = ACC_BY_KEY[k].pts;
+      return `<button type="button" class="lg-chip${c ? ' on' : ''}" data-k="${k}" aria-label="Add ${escAttr(ACC_BY_KEY[k].label)}, ${p} points${c ? ', logged ' + c : ''}"`
+        + ` onclick="stepAcc('${team}','${letter}','${k}',1)"><span class="l">${tileFace(k)}</span><span class="p ${ptsTier(p)}">+${p}</span>${c ? `<i>×${c}</i>` : ''}</button>`;
+    }).join('') + '</div></div>';
   }).join('') + '</div>';
   return html + '</div>';
 }
@@ -4006,15 +4005,12 @@ function renderLog() {
   if (!grid) return;
   renderLogHead();
   renderLogTabs();
-  const cols = document.getElementById('lgCols');
   const teams = logGridTeams();
   if (!currentShowId) {
-    cols.innerHTML = '';
     grid.innerHTML = noSeasonHtml();
     return;
   }
   if (logQuery) {
-    cols.innerHTML = '';
     const q = logQuery.toLowerCase();
     const hits = [];
     for (const t of TEAMS) for (const l of LETTERS) {
@@ -8273,28 +8269,8 @@ async function startNewSeason() {
 
 let currentTabName = 'leaderboard';
 
-// Log mode (phones): the header and tab bar get out of the way while you
-// scroll down through a roster and come back the moment you scroll up.
-let logScrollY = 0;
-function setChromeHidden(v) { document.body.classList.toggle('chrome-hide', !!v); }
-function setLogMode(on) {
-  document.body.classList.toggle('log-mode', !!on);
-  setChromeHidden(false);
-  const m = document.querySelector('main');
-  logScrollY = m ? m.scrollTop : 0;
-}
-(function wireLogScroll() {
-  const m = document.querySelector('main');
-  if (!m) return;
-  m.addEventListener('scroll', () => {
-    if (!document.body.classList.contains('log-mode')) return;
-    const y = m.scrollTop, dy = y - logScrollY;
-    if (y < 40) { setChromeHidden(false); logScrollY = y; return; }
-    if (Math.abs(dy) < 8) return;
-    setChromeHidden(dy > 0);
-    logScrollY = y;
-  }, { passive: true });
-})();
+// Log mode (phones): layout tweaks for the Log tab only.
+function setLogMode(on) { document.body.classList.toggle('log-mode', !!on); }
 
 async function switchTab(name) {
   // All tabs share one scroller; without this a tab opens wherever the last one was left.
