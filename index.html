@@ -189,11 +189,11 @@
   .hm-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 2px 8px; }
   .hm-h h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
   .hm-h small { font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; }
-  .hm-h button { background: none; border: 0; padding: 8px 0 8px 12px; cursor: pointer; color: var(--ink);
+  .hm-h button { background: none; border: 0; margin: -8px 0; padding: 8px 0 8px 12px; cursor: pointer; color: var(--ink);
     font: 700 14px var(--font); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
   .hm-empty, .empty { color: var(--muted); font-size: 14px; padding: 14px 4px; }
   .empty { text-align: center; padding: 36px 16px; font-weight: 600; }
-  .no-season { padding: 24px; text-align: center; box-shadow: var(--sh); }
+  .no-season { padding: 24px; text-align: center; box-shadow: var(--sh); margin-bottom: 16px; }
   .no-season strong { display: block; font-size: 18px; font-weight: 800; margin-bottom: 6px; }
   .no-season p { font-size: 14px; color: var(--muted); }
   .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
@@ -201,6 +201,17 @@
   .loading-spinner { display: inline-block; width: 14px; height: 14px; border: 2.5px solid var(--line-2); border-top-color: var(--ryback);
     border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  /* one treatment for helper copy, field labels, inline messages and small buttons */
+  .help { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin-bottom: 12px; }
+  .field-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .inline-msg { font-size: 13px; font-weight: 700; }
+  .field-stack { display: flex; flex-direction: column; gap: 8px; }
+  .field-stack input { width: 100%; }
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .notice { padding: 10px 14px; margin-bottom: 14px; background: #FFF3CC; border: 2px solid var(--belt); border-radius: var(--r);
+    font-size: 14px; line-height: 1.4; }
+  .btn-primary.btn-sm, .btn-secondary.btn-sm { min-height: 40px; padding: 0 12px; font-size: 13px; }
+  .no-season .btn-primary { margin-top: 14px; }
   .save-msg-ok { color: var(--teal); }
   .save-msg-err { color: var(--ryback); }
 
@@ -213,7 +224,7 @@
   .ppv-title { font: 800 14px var(--font); margin-bottom: 8px; }
   .ppv-title span { font-weight: 600; color: var(--muted); font-size: 12px; }
   .ppv-sides { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ppv-side { flex: 1 1 140px; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  .ppv-side { flex: 1 1 140px; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
     min-height: 52px; padding: 8px 10px; text-align: left; border: var(--bd); border-radius: var(--r); background: var(--card);
     color: var(--ink); font: 700 14px var(--font); cursor: pointer; box-shadow: var(--sh-sm); }
   .ppv-side small { font-weight: 500; font-size: 11px; color: var(--muted); }
@@ -278,7 +289,7 @@
   #tab-leaderboard .hm-sec:first-of-type { margin-top: 4px; }
   #standingsList { background: var(--card); border: var(--bd); border-radius: var(--r-card); box-shadow: 6px 6px 0 var(--ryback);
     padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-  #standingsList > .no-season { box-shadow: none; border: 0; }
+  #standingsList > .no-season { box-shadow: none; border: 0; margin: 0; }
   .lb-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px;
     padding: 12px; border-radius: var(--r); background: var(--tct); }
   .lb-rank { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--r);
@@ -292,6 +303,8 @@
   .lb-bar { height: 8px; border-radius: 3px; background: rgba(255,255,255,0.75); overflow: hidden; }
   .lb-bar i { display: block; height: 100%; background: var(--tc); border-radius: 3px; }
   .lb-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  .lb-sub { display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .lb-sub span { white-space: nowrap; }
   .lb-sub b { color: var(--ink); font-weight: 800; }
   .lb-pts { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
   .lb-row.first { padding: 14px 12px; }
@@ -309,8 +322,7 @@
   .hm-tonight-main, .sh-next-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
   .hm-kick { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 4px; font-size: 12px; font-weight: 800;
     letter-spacing: 0.05em; text-transform: uppercase; color: #fff; line-height: 1.25; }
-  .hm-kick .nw { white-space: nowrap; }
-  .hm-kick .nw::before { content: '· '; }
+  .hm-kick .nw { flex-basis: 100%; white-space: nowrap; }
   .live-tag { display: inline-flex; align-items: center; gap: 5px; background: #fff; color: var(--ryback); border-radius: var(--r-tag);
     padding: 2px 6px; font-weight: 800; letter-spacing: 0.06em; }
   .live-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ryback); animation: livePulse 1.4s ease-in-out infinite; }
@@ -344,7 +356,9 @@
   .chart-legend-dot { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--ink); }
   .chart-scroll { overflow-x: auto; padding-bottom: 34px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
   .chart-scroll::-webkit-scrollbar { display: none; }
-  .chart-inner { display: flex; gap: 14px; align-items: flex-end; min-height: 120px; border-bottom: var(--bd); }
+  .chart-inner { display: flex; gap: 14px; align-items: flex-end; width: max-content; min-width: 100%; min-height: 108px; padding: 0 8px; border-bottom: var(--bd); }
+  /* nothing to draw before the first show: hide the shells rather than leave empty boxes */
+  .hm-sec:has(#hmScorers:empty), .hm-sec:has(#hmNights:empty), .chart-card:has(#showChart:empty) { display: none; }
   .chart-col { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; position: relative; }
   .chart-bars-group { display: flex; align-items: flex-end; gap: 2px; height: 100px; }
   .chart-bar { width: 10px; min-height: 2px; border-radius: 2px 2px 0 0; transition: height 0.5s ease; }
@@ -360,6 +374,8 @@
   .wrestler-wrap { margin-top: 22px; overflow: hidden; }
   .wrestler-wrap-header { padding: 14px 14px 8px; border-bottom: var(--bd); }
   .wrestler-wrap-header h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .wrestler-wrap .filter-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-left: 0; }
+  .wrestler-wrap .filter-tab { padding: 0 4px; }
   .wrestler-row { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px; border-top: 1px solid var(--line); }
   .wrestler-row:first-child { border-top: 0; }
   .wr-rank { min-width: 26px; text-align: center; font-size: 14px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -393,7 +409,10 @@
   .sh-pts span { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 3px; }
   .sh-row.future { background: transparent; border: 2px dashed var(--line-2); }
   .sh-row.future .sh-type { background: transparent; border-right: 2px dashed var(--line-2); color: var(--muted); }
-  .sh-row.future .sh-name { color: var(--muted); }
+  .sh-row.future { min-height: 46px; }
+  .sh-row.future .sh-main { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 14px 6px 12px; }
+  .sh-row.future .sh-name { font-size: 16px; }
+  .sh-row.future .sh-meta { font-size: 13px; font-weight: 700; }
 
   /* ══ LOG ══ */
   #tab-score { display: none; --tc: var(--ryback); }
@@ -408,8 +427,11 @@
   .lg-shownav { display: flex; align-items: stretch; height: 44px; border: var(--bd); border-radius: var(--r); background: var(--card); overflow: hidden; flex: none; }
   .lg-shownav button { width: 38px; background: var(--card); border: 0; color: var(--ink); font: 800 22px/1 var(--font); cursor: pointer; }
   .lg-shownav button:disabled { opacity: 0.3; cursor: default; }
-  .lg-shownav select { appearance: none; -webkit-appearance: none; border: 0; border-left: var(--bd); border-right: var(--bd); border-radius: 0;
-    background: var(--card); color: var(--ink); font: 700 14px var(--font); padding: 0 8px; max-width: 118px; text-align: center; }
+  /* the date is what's shown; the real <select> lies invisibly on top and opens the full list */
+  .lg-pick { position: relative; display: flex; align-items: center; justify-content: center; min-width: 92px; padding: 0 8px;
+    border-left: var(--bd); border-right: var(--bd); font-size: 14px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lg-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; appearance: none; -webkit-appearance: none; border: 0; padding: 0; cursor: pointer; }
+  .lg-pick:focus-within { background: var(--bg); box-shadow: inset 0 -3px 0 var(--ryback); }
   .lg-search { display: block; position: relative; margin-top: 10px; }
   .lg-search svg { position: absolute; left: 12px; top: 13px; color: var(--muted); pointer-events: none; }
   .lg-search input { width: 100%; height: 46px; border: var(--bd); border-radius: var(--r); padding: 0 42px; font: 600 16px var(--font); }
@@ -421,16 +443,17 @@
   .lg-tab b { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .lg-tab span { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .lg-tab[aria-selected="true"] { background: var(--tc); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-  .lg-switch { flex: 0 0 auto; width: 96px; min-height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 8px;
+  .lg-switch { flex: 0 0 auto; width: 104px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 8px;
     border: var(--bd-soft); border-radius: var(--r); background: var(--card); color: var(--ink); cursor: pointer; text-align: left; }
   .lg-switch[aria-checked="true"] { background: var(--tint-ryan); border-color: var(--ink); }
   .lg-knob { width: 34px; height: 22px; border-radius: 4px; background: var(--line-2); border: 2px solid var(--ink); position: relative; flex: 0 0 auto; transition: background .15s; }
   .lg-knob::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 2px; background: #fff; border: 1.5px solid var(--ink); box-sizing: border-box; transition: left .15s; }
   .lg-switch[aria-checked="true"] .lg-knob { background: var(--team-ryan); }
   .lg-switch[aria-checked="true"] .lg-knob::after { left: 14px; }
-  .lg-switch-txt { line-height: 1.1; }
-  .lg-switch-txt b { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
-  .lg-switch-txt span { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .lg-switch-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; line-height: 1; white-space: nowrap; }
+  .lg-switch-txt b { font-size: 12.5px; font-weight: 700; }
+  .lg-switch-txt span { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lg-switch[aria-checked="false"] .lg-switch-txt span { color: var(--muted); }
   .lg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 12px 14px 4px; }
   .lg-col { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 800; color: var(--tci);
     border-bottom: 3px solid var(--tc); padding-bottom: 4px; }
@@ -465,11 +488,15 @@
   .lg-grp-h { margin-bottom: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .lg-grp.big .lg-grp-h { color: var(--ryback); }
   /* ticket stubs: label + a torn-off points stub; quiet until logged */
-  .lg-grp-tog { all: unset; box-sizing: border-box; width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  .lg-grp-tog { all: unset; box-sizing: border-box; width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    padding: 0 10px; background: var(--bg); border: var(--bd-soft);
     font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .lg-grp.big .lg-grp-tog { color: var(--ryback); }
+  .lg-grp .lg-grp-tog { margin-bottom: 0; }
+  .lg-grp .lg-grp-tog[aria-expanded="true"] { margin-bottom: 7px; }
   .lg-grp-tog:disabled { cursor: default; }
   .lg-grp-tog:focus-visible { outline: 3px solid var(--ryback); outline-offset: 2px; }
+  .lg-none { padding: 28px 8px; text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); }
   .lg-grp-meta { font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--muted); }
   .lg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 7px; }
   .lg-chip { position: relative; display: flex; align-items: stretch; min-height: 46px; padding: 0; cursor: pointer; text-align: left;
@@ -557,13 +584,14 @@
   #rostersContent[data-team] .roster-team-block { display: none; }
   #rostersContent[data-team="maria"] #rblock_maria, #rostersContent[data-team="ryan"] #rblock_ryan,
   #rostersContent[data-team="josh"] #rblock_josh, #rostersContent[data-team="erik"] #rblock_erik { display: block; }
-  .roster-team-block { background: var(--card); border: var(--bd); border-radius: var(--r-card); overflow: hidden; box-shadow: 5px 5px 0 var(--tc); margin-bottom: 16px; }
-  .roster-team-header { display: flex; align-items: flex-end; gap: 12px; padding: 16px; background: var(--tct); border-bottom: var(--bd); }
+  .roster-team-block { background: var(--card); border: var(--bd); border-radius: var(--r-card); overflow: hidden; overflow: clip; box-shadow: 5px 5px 0 var(--tc); margin-bottom: 16px; }
+  .roster-team-header { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--tct); border-bottom: var(--bd); }
   .roster-team-header-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .roster-dot { display: none; }
   .roster-team-name { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
-  .roster-team-total { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .roster-team-total span { font-size: 18px; font-weight: 800; color: var(--ink); }
+  .roster-team-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .roster-team-total span { white-space: nowrap; }
+  .roster-team-total b { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
   .roster-edit-btn { flex: none; min-height: 40px; padding: 0 16px; border: var(--bd); border-radius: var(--r); background: var(--card); color: var(--ink);
     font: 800 14px var(--font); cursor: pointer; }
   .roster-edit-btn.editing { background: var(--ink); color: var(--bg); }
@@ -578,23 +606,18 @@
   .roster-name-input { flex: 1; display: none; padding: 8px 10px; }
   .roster-row.edit-mode .roster-name-view, .roster-row.edit-mode .roster-pts-view, .roster-row.edit-mode .roster-bar { display: none; }
   .roster-row.edit-mode .roster-name-input { display: block; }
-  .roster-save-row { display: none; align-items: center; gap: 10px; padding: 12px 16px; border-top: var(--bd); background: var(--bg); }
+  .roster-save-row { display: none; align-items: center; gap: 10px; padding: 12px 16px; border-top: var(--bd); background: var(--bg);
+    position: sticky; bottom: -32px; z-index: 2; }   /* cancels main's bottom padding, so it docks on the tab bar */
   .roster-save-row.visible { display: flex; }
   .roster-save-msg { font-size: 13px; font-weight: 700; }
 
   /* ══ SETTINGS ══ */
-  .settings-block { padding: 16px; margin-bottom: 16px; border-color: var(--ink) !important; }
-  .settings-block h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; color: var(--ink) !important; }
+  .settings-block { padding: 16px; margin-bottom: 16px; }
+  .settings-block h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; color: var(--ink); }
   .settings-block p { line-height: 1.45; }
-  .settings-block label { color: var(--muted) !important; }
   .form-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
   .form-label { min-width: 90px; font-size: 13px; font-weight: 700; color: var(--muted); }
   .form-row input[type="date"] { flex: 1; -webkit-appearance: none; }
-  .instructions-box { background: var(--bg); border: var(--bd-soft); border-radius: var(--r); padding: 14px; margin-bottom: 14px;
-    font-size: 14px; line-height: 1.7; color: var(--ink); }
-  .instructions-box strong { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--ink); }
-  .instructions-box ol { padding-left: 18px; }
-  .instructions-box a { color: var(--ryback); font-weight: 700; }
   .script-box { position: relative; margin-bottom: 14px; }
   .script-box pre { background: var(--ink); color: #F1E6D6; border-radius: var(--r); padding: 12px; font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
     overflow-x: auto; max-height: 180px; }
@@ -603,9 +626,20 @@
   .url-row { display: flex; gap: 8px; }
   .url-row input { flex: 1; }
   #connectionMsg { margin-top: 8px; font-size: 13px; font-weight: 600; }
-  #fbConfigInput { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace !important; background: var(--card) !important;
-    border: var(--bd-soft) !important; color: var(--ink) !important; border-radius: var(--r) !important; }
+  #fbConfigInput { width: 100%; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+  .setup-fold { margin-bottom: 4px; border: var(--bd-soft); border-radius: var(--r); background: var(--bg); }
+  .setup-fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 14px; cursor: pointer;
+    list-style: none; font-size: 14px; font-weight: 800; }
+  .setup-fold summary::-webkit-details-marker { display: none; }
+  .setup-fold summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--muted); }
+  .setup-fold[open] summary::after { content: '−'; }
+  .setup-fold-body { padding: 0 14px 2px; font-size: 14px; }
+  .setup-fold-body ol { padding-left: 18px; line-height: 1.6; }
+  .setup-fold-body a { color: var(--ryback); font-weight: 700; }
+  .setup-fold-body .help { margin-top: 8px; }
+  @media (pointer: coarse) { #fbConfigInput { font-size: 16px; } }   /* under 16px iOS zooms the page on focus */
   .schedule-list { display: flex; flex-direction: column; gap: 6px; max-height: 380px; overflow-y: auto; margin-bottom: 14px; }
+  .sched-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
   .schedule-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg); border: var(--bd-soft); border-radius: var(--r); }
   .sched-day { min-width: 30px; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
   .sched-date { flex: 1; font-size: 14px; font-weight: 600; }
@@ -620,7 +654,7 @@
     color: var(--muted); font-size: 16px; cursor: pointer; }
   .sched-remove:active, .archive-del-btn:active { color: var(--ryback); }
   .newseason-opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-  .newseason-opts label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 14px; line-height: 1.35; color: var(--ink) !important; }
+  .newseason-opts label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 14px; line-height: 1.35; color: var(--ink); }
   .newseason-opts input[type=checkbox] { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; }
   .quick-stats-src { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
   .quick-stat { display: flex; justify-content: space-between; padding: 8px 2px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -628,6 +662,8 @@
 
   /* ══ DRAFT ══ */
   .draft-setup, .draft-live { display: flex; flex-direction: column; gap: 14px; }
+  .draft-setup .settings-block { margin-bottom: 0; }
+  .draft-setup textarea { width: 100%; }
   .dr-style { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .dr-style button { min-height: 66px; padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 3px; text-align: left;
     background: var(--card); color: var(--ink); border: var(--bd-soft); border-radius: var(--r-card); cursor: pointer; }
@@ -643,9 +679,11 @@
   .draft-order-btn, .swap-token-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--card);
     border: var(--bd); border-radius: var(--r); color: var(--ink); font-size: 17px; font-weight: 800; cursor: pointer; }
   .draft-order-btn:active, .swap-token-btn:active { background: var(--bg); }
+  .draft-order-btn:disabled, .swap-token-btn:disabled { opacity: 0.3; cursor: default; }
   .draft-order-note { font-size: 13px; font-weight: 600; color: var(--teal); margin-top: 8px; }
   .draft-order-note:empty { display: none; }
   .draft-on-clock { position: relative; padding: 16px; background: var(--tct); color: var(--ink); border: var(--bd); border-radius: var(--r-card); box-shadow: 5px 5px 0 var(--tc); }
+  .draft-clock-round { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px dashed var(--tc); }
   .draft-clock-round, .draft-clock-label { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .draft-clock-name { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 2px 0 14px; color: var(--ink) !important;
     text-shadow: 3px 3px 0 var(--tc); }
@@ -659,13 +697,17 @@
   .draft-picks .nm { font-size: 14px; font-weight: 600; }
   .draft-board { padding: 14px; }
   .draft-board-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; }
+  .draft-board-count { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .draft-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+  .draft-tools .inline-msg { margin-right: auto; color: var(--teal); }
+  .draft-tools .inline-msg:empty { display: none; }
   .draft-board-title { font-size: 18px; font-weight: 800; }
   .draft-board-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .draft-board-col-header { padding: 0 4px 4px; font-size: 14px; font-weight: 800; text-align: center; border-bottom: 3px solid currentColor; margin-bottom: 2px; }
   .draft-board-cell { min-height: 36px; display: flex; align-items: center; justify-content: center; padding: 6px 5px; text-align: center;
     background: var(--bg); border-radius: var(--r-tag); font-size: 12px; font-weight: 600; line-height: 1.25; }
   .draft-board-cell.pick-num { color: var(--muted); opacity: 0.6; font-weight: 800; }
-  .draft-board-cell.on-clock { background: var(--ryback); color: #fff; font-weight: 800; }
+  .draft-board-cell.on-clock { background: var(--ryback); color: #fff; font-weight: 800; opacity: 1; }
   .draft-complete { padding: 24px; text-align: center; background: var(--card); border: var(--bd); border-radius: var(--r-card); box-shadow: 5px 5px 0 var(--belt); }
   .draft-complete-title { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
   .draft-complete-sub { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
@@ -685,14 +727,14 @@
   .swap-token-dot { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--ink); flex-shrink: 0; }
   .swap-token-info { flex: 1; min-width: 0; }
   .swap-token-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-  .swap-token-count { margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .swap-token-count { margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; color: var(--muted); }
   .swap-token-count.has { color: var(--gold); }
   .swap-token-btns { display: flex; flex-direction: column; gap: 4px; }
-  .swap-use-section { padding: 16px; margin-top: 14px; }
+  .swap-use-section { padding: 16px; margin-bottom: 16px; }
   .swap-use-section h3 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
   .swap-form-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
   .swap-form-label { min-width: 80px; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .swap-select, .swap-input { flex: 1; font-weight: 600; }
+  .swap-select, .swap-input { flex: 1; font-size: 16px; font-weight: 600; }
   .swap-preview { display: none; padding: 10px 14px; margin-bottom: 10px; background: var(--bg); border: var(--bd-soft); border-radius: var(--r); font-size: 14px; color: var(--muted); }
   .swap-preview.visible { display: block; }
   .swap-preview b, .swap-history-detail b { color: var(--ink); }
@@ -732,13 +774,31 @@
   .roast-log p { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
 
   /* ══ ARCHIVE ══ */
+  #archiveSubTabs { margin-bottom: 14px; }
+  .arch-note { margin: 0 2px 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  #tab-archive .hm-h { margin-top: 20px; }
+  .vault-place { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px 10px 10px;
+    margin-bottom: 6px; background: var(--tct); border: var(--bd); border-radius: var(--r); font-weight: 800; }
+  .vault-place i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 16px;
+    background: var(--tc); border: var(--bd); border-radius: var(--r); }
+  .vault-place b { font-size: 20px; letter-spacing: -0.02em; }
+  .vault-place span { font-size: 24px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .vault-table { background: var(--card); border: var(--bd); border-radius: var(--r-card); overflow: hidden; }
+  .vault-row { display: grid; grid-template-columns: 50px 44px repeat(4, minmax(0, 1fr)); align-items: center; gap: 4px; min-height: 42px;
+    padding: 0 10px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+  .vault-row > :first-child { text-align: left; font-size: 13px; font-weight: 700; }
+  .vault-row.head { border-top: 0; border-bottom: var(--bd); font-size: 13px; font-weight: 800; }
+  .vault-row.head span { color: var(--tci); }
+  .vault-row.head + .vault-row { border-top: 0; }
+  .vault-row .won { justify-self: center; min-width: 40px; padding: 2px 6px; font-weight: 800; background: var(--tct); border: 1.5px solid var(--tc); border-radius: var(--r-tag); }
   .archive-panel { display: none; }
   .archive-panel.active-archive { display: block; }
   .archive-card { position: relative; overflow: hidden; margin-bottom: 14px; padding: 18px; background: var(--card); border: var(--bd);
     border-radius: var(--r-card); box-shadow: 5px 5px 0 var(--belt); }
   .archive-season-label { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .archive-champ-name { font-size: 36px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 4px; }
-  .archive-champ-pts { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1; }
+  .archive-champ-name { max-width: calc(100% - 108px); font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; overflow-wrap: break-word; }
+  .archive-champ-pts { margin-bottom: 14px; font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+  .archive-champ-pts small, .archive-runner-pts small { font-size: 13px; font-weight: 700; color: var(--muted); }
   .archive-trophy-icon { position: absolute; right: 14px; top: 36px; transform: rotate(-5deg); }
   .archive-trophy-icon .plate { width: 100px; height: auto; display: block; filter: drop-shadow(3px 3px 0 var(--ink)); }
   .award-item .plate { width: 52px; height: auto; flex: none; }
@@ -751,20 +811,24 @@
     border: var(--bd-soft); border-radius: var(--r); }
   .archive-hof-rank { min-width: 28px; text-align: center; font-size: 18px; font-weight: 800; color: var(--muted); }
   .archive-hof-dot { width: 10px; height: 10px; border-radius: 2px; border: 1.5px solid var(--ink); flex-shrink: 0; }
+  .archive-hof-main { flex: 1; min-width: 0; }
+  .archive-hof-row.top { border-color: var(--ink); }
+  .archive-hof-row.top .archive-hof-rank { background: var(--belt); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; }
+  .archive-hof-row.top.shame .archive-hof-rank { background: var(--ryback); color: #fff; }
   .archive-hof-name { flex: 1; font-size: 15px; font-weight: 600; }
   .archive-hof-team { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   .archive-hof-pts { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .archive-show-row { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-top: 1px solid var(--line); font-size: 14px; }
-  .archive-show-row:first-child { border-top: 0; }
-  .archive-show-date { min-width: 72px; font-size: 13px; font-weight: 700; }
   .archive-show-pill { flex-shrink: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink);
     border: 1.5px solid var(--ink); border-radius: var(--r-tag); padding: 1px 6px; }
   .archive-show-pill.dynamite { background: var(--dynamite); } .archive-show-pill.collision { background: var(--collision); }
   .archive-show-pill.ppv { background: var(--ppv); }
-  .archive-season-url-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 10px 12px; background: var(--card);
-    border: var(--bd-soft); border-radius: var(--r); }
-  .archive-season-url-name { min-width: 80px; font-size: 14px; font-weight: 800; }
-  .archive-season-url-val { flex: 1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .season-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 0 8px; margin-bottom: 8px; padding: 8px 6px 8px 14px;
+    background: var(--card); border: var(--bd-soft); border-radius: var(--r); }
+  .season-row b { display: block; font-size: 16px; font-weight: 800; }
+  .season-row small { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .season-row small.ok { color: var(--teal); font-weight: 700; }
+  .season-row small.bad { color: var(--ryback); font-weight: 700; }
+  .season-row .btn-secondary { margin: 8px 0 4px; }
 
   /* ══ DIAGNOSTICS ══ */
   .diag { position: absolute; z-index: 300; left: 8px; right: 8px; top: 8px; display: none; padding: 10px 12px 8px;
@@ -1111,7 +1175,11 @@
     .lb-row, .lb-row.first { gap: 9px; padding: 10px; }
     .lb-name { font-size: 18px; } .lb-row.first .lb-name { font-size: 20px; }
     .lb-pts { font-size: 26px; } .lb-row.first .lb-pts { font-size: 30px; }
-    .lg-show { font-size: 24px; }
+    .lg-show { font-size: 22px; }
+    .lg-shownav button { width: 30px; }
+    .lg-pick { min-width: 0; padding: 0 6px; font-size: 13px; }
+    .swap-token-grid { grid-template-columns: minmax(0, 1fr); }
+    .swap-token-btns { flex-direction: row-reverse; }
   }
   @media (min-width: 640px) {
     main { padding-left: 24px; padding-right: 24px; }
@@ -1132,7 +1200,7 @@
     .logo-aew { flex-direction: row; align-items: baseline; gap: 8px; font-size: 18px; }
     .logo-aew em { font-size: 40px; }
     .hd-bar { flex-direction: row; align-items: center; gap: 12px; }
-    main { left: var(--rail-w); padding: 20px 28px 40px; }
+    main { left: var(--rail-w); bottom: 0; padding: 20px 28px 40px; }   /* no tab bar down there on a wide screen */
     main > .tab-panel { max-width: 1180px; }
     .more-sheet, .sheet-backdrop { display: none; }
     #tab-score.active { margin: -20px -28px 0; }
@@ -1143,14 +1211,20 @@
 
     /* Home on a wide screen: the Race leads on the left, everything else stacks right */
     #tab-leaderboard.active { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
-    #tab-leaderboard > .hm-race { grid-column: 1; grid-row: 1 / span 4; }
+    #tab-leaderboard > .hm-race { grid-column: 1; grid-row: 1 / span 2; }
     #tab-leaderboard > #homeTonight { grid-column: 2; grid-row: 1; margin-top: 34px; }
     #tab-leaderboard > .chart-card { grid-column: 2; grid-row: 2; }
-    #tab-leaderboard > .hm-fav { grid-column: 2; grid-row: 3; }
-    #tab-leaderboard > .hm-nights { grid-column: 2; grid-row: 4; }
+    #tab-leaderboard > .hm-fav { grid-column: 1; grid-row: 3; }
+    #tab-leaderboard > .hm-nights { grid-column: 2; grid-row: 3; }
     #tab-leaderboard > .wrestler-wrap { grid-column: 1 / -1; }
+    .wrestler-wrap .filter-row { max-width: 460px; }
+    #wrestlerList { columns: 2; column-gap: 0; column-rule: 1px solid var(--line); }
+    #wrestlerList > .empty { column-span: all; }
+    .wrestler-row { break-inside: avoid; }
+    .roster-bar { width: 220px; }
+    .roster-save-row { bottom: -40px; }
+    main > #tab-settings, main > #tab-draft, main > #tab-swaps, main > #tab-archive { max-width: 860px; margin-left: 0; }   /* forms and lists: a readable measure */
     .sh-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .roster-row { min-height: 44px; }
   }
   @media (min-width: 1280px) {
     main > .tab-panel { max-width: 1320px; }
@@ -1260,7 +1334,7 @@
       <ol id="hmScorers" class="fv-list"></ol>
     </section>
     <section class="hm-sec hm-nights">
-      <div class="hm-h"><h2>Biggest nights</h2><small>most on one show</small></div>
+      <div class="hm-h"><h2>Biggest Nights</h2><small>most on one show</small></div>
       <div id="hmNights"></div>
     </section>
 
@@ -1292,20 +1366,20 @@
         <div class="lg-title-main"><div class="lg-kick" id="lgKick">Now logging</div><div class="lg-show" id="lgShow"></div><div class="lg-substatus"><span class="lg-dot"></span><span class="lg-status">Saved for everyone</span></div></div>
         <div class="lg-shownav">
           <button type="button" id="showPrev" aria-label="Previous show" onclick="stepShow(-1)">‹</button>
-          <select id="showSelect" aria-label="Show to log" onchange="changeShow()"></select>
+          <span class="lg-pick"><span id="lgPick" aria-hidden="true"></span><select id="showSelect" aria-label="Show to log" onchange="changeShow()"></select></span>
           <button type="button" id="showNext" aria-label="Next show" onclick="stepShow(1)">›</button>
         </div>
       </div>
       <label class="lg-search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-        <input id="logSearch" type="search" autocomplete="off" placeholder="Who just did something? Any roster" oninput="logSearch(this.value)" aria-label="Find a wrestler on any roster">
+        <input id="logSearch" type="search" autocomplete="off" placeholder="Who just did something?" oninput="logSearch(this.value)" aria-label="Find a wrestler on any roster">
         <button type="button" class="lg-clear" id="lgClear" hidden aria-label="Clear search" onclick="logClearSearch()">✕</button>
       </label>
       <div class="lg-teams">
         <div class="lg-tabs" id="lgTabs" role="tablist" aria-label="Team"></div>
-        <button type="button" class="lg-switch" id="lgSwitch" role="switch" aria-checked="true" onclick="toggleRyaiPair()" hidden>
+        <button type="button" class="lg-switch" id="lgSwitch" role="switch" aria-checked="true" aria-label="Log RyAI’s roster too" onclick="toggleRyaiPair()" hidden>
+          <span class="lg-switch-txt"><b>RyAI</b><span>Off</span></span>
           <span class="lg-knob" aria-hidden="true"></span>
-          <span class="lg-switch-txt"><b>LOG RYAI</b><span>On</span></span>
         </button>
       </div>
     </div>
@@ -1341,7 +1415,7 @@
   <div id="tab-archive" class="tab-panel">
     <div class="section-title"><span>Season</span> Archive</div>
     <!-- Sub-tabs -->
-    <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding-bottom:2px;-webkit-overflow-scrolling:touch;" id="archiveSubTabs">
+    <div id="archiveSubTabs">
       <button class="filter-tab active" onclick="switchArchive('trophy',this)">Trophy Room</button>
       <button class="filter-tab" onclick="switchArchive('hof',this)">Hall of Fame</button>
       <button class="filter-tab" onclick="switchArchive('vault',this)">Season Vault</button>
@@ -1359,46 +1433,16 @@
   <div id="tab-settings" class="tab-panel">
     <div class="section-title"><span>Settings</span></div>
 
-    <!-- Connection -->
-    <div class="settings-block">
-      <h3>Database Connection</h3>
-      <div class="instructions-box">
-        <strong>One-time setup</strong>
-        <ol>
-          <li>Create a project at <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a></li>
-          <li>Build &rarr; Realtime Database &rarr; Create database. Pick the region closest to you.</li>
-          <li>Build &rarr; Authentication &rarr; Get started &rarr; enable <b>Anonymous</b></li>
-          <li>Project settings &rarr; Your apps &rarr; Web &rarr; register, then copy the config block and paste it below</li>
-          <li>Realtime Database &rarr; Rules &rarr; paste the rules below &rarr; Publish</li>
-        </ol>
-        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Publish the rules even if the database is in test mode. Test mode expires on a date you did not choose, and when it does the app stops saving mid-show.</p>
-      </div>
-      <label style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;">Security rules</label>
-      <div class="script-box">
-        <pre id="firebaseRules"></pre>
-        <button class="script-copy-btn" onclick="copyRules()">Copy</button>
-      </div>
-      <label style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;">Firebase config</label>
-      <textarea id="fbConfigInput" rows="8" placeholder="Paste the config block from the Firebase console — the one starting const firebaseConfig = {" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;resize:vertical;"></textarea>
-      <label style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin:12px 0 6px;">Season</label>
-      <div class="url-row">
-        <input type="text" id="leagueIdInput" placeholder="road-chip">
-        <button class="btn-primary" onclick="saveBackendConfig()">Connect</button>
-      </div>
-      <div id="configSourceLine" style="margin-top:6px;font-size:11px;font-family:var(--font);letter-spacing:0.5px;color:var(--muted);"></div>
-      <div id="connectionMsg"></div>
-    </div>
-
     <!-- Season -->
     <div class="settings-block">
       <h3>Season Schedule</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Set dates — Wednesdays auto-fill as Dynamite, Saturdays as Collision. Toggle any Sunday to PPV.</p>
+      <p class="help">Set dates — Wednesdays auto-fill as Dynamite, Saturdays as Collision. Toggle any Sunday to PPV.</p>
       <div class="form-row">
         <span class="form-label">Season Name</span>
-        <input type="text" id="seasonNameInput" placeholder="e.g. Road Chip" style="flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:15px;">
+        <input type="text" style="flex:1" id="seasonNameInput" placeholder="e.g. Road Chip">
         <button class="btn-primary" onclick="saveSeasonName()" style="flex-shrink:0;">Save</button>
       </div>
-      <span id="seasonNameMsg" style="font-size:12px;font-family:var(--font);margin-bottom:12px;display:none;"></span>
+      <span id="seasonNameMsg" class="inline-msg" style="margin-bottom:12px;display:none;"></span>
       <div class="form-row">
         <span class="form-label">Start</span>
         <input type="date" id="seasonStart">
@@ -1407,44 +1451,77 @@
         <span class="form-label">End</span>
         <input type="date" id="seasonEnd">
       </div>
-      <button class="btn-primary" onclick="generateSchedule()" style="margin-bottom:16px;">Generate Schedule</button>
+      <button class="btn-primary" onclick="generateSchedule()">Generate Schedule</button>
 
       <div id="scheduleBuilder" style="display:none;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <span style="font-family:var(--font);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);" id="scheduleCount"></span>
-          <button class="btn-secondary" style="font-size:11px;padding:6px 12px;" onclick="addCustomShow()">+ Add Show</button>
+        <div class="sched-head">
+          <span id="scheduleCount"></span>
+          <button class="btn-secondary btn-sm" onclick="addCustomShow()">+ Add Show</button>
         </div>
         <div class="schedule-list" id="scheduleGrid"></div>
         <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
-        <span id="scheduleSaveMsg" style="margin-left:10px;font-size:12px;font-family:var(--font);display:none;"></span>
+        <span id="scheduleSaveMsg" class="inline-msg" style="display:none;"></span>
       </div>
     </div>
 
     <!-- Quick-log buttons -->
     <div class="settings-block">
       <h3>Quick-Log Buttons</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">The one-tap row on each wrestler is the six categories your league logs most. It re-ranks itself as the season goes.</p>
+      <p class="help">The one-tap row on each wrestler is the six categories your league logs most. It re-ranks itself as the season goes.</p>
       <div id="quickStats" class="quick-stats"></div>
     </div>
 
     <!-- New Season -->
-    <div class="settings-block" style="border-color:rgba(29,211,176,0.2);">
-      <h3 style="color:var(--teal);">Start New Season</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">A new season is a new id under the same database. Every phone switches to it automatically — nothing to redeploy or send round. Pick a short id with no spaces. Entering the id of an existing season switches everyone back to it instead.</p>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-        <input type="text" id="newSeasonId" placeholder="Season id (e.g. road-chip-2)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13px;">
-        <input type="text" id="newSeasonNameInput" placeholder="Season name (e.g. Road Chip 2)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13px;">
+    <div class="settings-block">
+      <h3>Start New Season</h3>
+      <p class="help">A new season is a new id under the same database. Every phone switches to it automatically — nothing to redeploy or send round. Pick a short id with no spaces. Entering the id of an existing season switches everyone back to it instead.</p>
+      <div class="field-stack" style="margin-bottom:12px;">
+        <input type="text" id="newSeasonId" placeholder="Season id (e.g. road-chip-2)">
+        <input type="text" id="newSeasonNameInput" placeholder="Season name (e.g. Road Chip 2)">
       </div>
       <div class="newseason-opts">
         <label><input type="checkbox" id="newSeasonArchiveCurrent" checked> Archive the current season first (adds it to the Trophy Room)</label>
         <label><input type="checkbox" id="newSeasonKeepRosters"> Keep current rosters (leave off if you're drafting fresh)</label>
       </div>
-      <button class="btn-secondary" onclick="ppvGoto()" style="margin-bottom:10px;">Enter Full Gear results for RyAI</button>
-      <button class="btn-primary" onclick="startNewSeason()">Start New Season</button>
-      <button class="btn-secondary" id="rybackReplayBtn" style="margin-top:10px;display:none;" onclick="rybackReplay()">Replay the Ryback Bearer reveal</button>
-      <span id="newSeasonMsg" style="margin-left:10px;font-size:12px;font-family:var(--font);display:none;"></span>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="startNewSeason()">Start New Season</button>
+        <button class="btn-secondary" onclick="ppvGoto()">Enter Full Gear results for RyAI</button>
+        <button class="btn-secondary" id="rybackReplayBtn" style="display:none;" onclick="rybackReplay()">Replay the Ryback Bearer reveal</button>
+        <span id="newSeasonMsg" class="inline-msg" style="display:none;"></span>
+      </div>
     </div>
 
+    <!-- Connection -->
+    <div class="settings-block">
+      <h3>Database Connection</h3>
+      <details class="setup-fold">
+        <summary>One-time setup steps</summary>
+        <div class="setup-fold-body">
+        <ol>
+          <li>Create a project at <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a></li>
+          <li>Build &rarr; Realtime Database &rarr; Create database. Pick the region closest to you.</li>
+          <li>Build &rarr; Authentication &rarr; Get started &rarr; enable <b>Anonymous</b></li>
+          <li>Project settings &rarr; Your apps &rarr; Web &rarr; register, then copy the config block and paste it below</li>
+          <li>Realtime Database &rarr; Rules &rarr; paste the rules below &rarr; Publish</li>
+        </ol>
+        <p class="help">Publish the rules even if the database is in test mode. Test mode expires on a date you did not choose, and when it does the app stops saving mid-show.</p>
+      <div class="field-label">Security rules</div>
+      <div class="script-box">
+        <pre id="firebaseRules"></pre>
+        <button class="script-copy-btn" onclick="copyRules()">Copy</button>
+      </div>
+        </div>
+      </details>
+      <label class="field-label" for="fbConfigInput">Firebase config</label>
+      <textarea id="fbConfigInput" rows="8" placeholder="Paste the config block from the Firebase console — the one starting const firebaseConfig = {"></textarea>
+      <label class="field-label" for="leagueIdInput">Season</label>
+      <div class="url-row">
+        <input type="text" id="leagueIdInput" placeholder="road-chip">
+        <button class="btn-primary" onclick="saveBackendConfig()">Connect</button>
+      </div>
+      <div id="configSourceLine" class="help" style="margin:8px 0 0;"></div>
+      <div id="connectionMsg"></div>
+    </div>
   </div>
 </main>
 
@@ -1884,7 +1961,7 @@ function isKeyHeld(key) {
 // ─────────────────────────────────────────────
 // The one number the whole shell hangs off. window.innerHeight is the actual
 // visible height in iOS standalone, where 100vh is not.
-const BUILD_ID = 'b1219-roast-ryan';
+const BUILD_ID = 'b1227-ui-refine';
 
 function toggleDiag() {
   const p = document.getElementById('diagPanel');
@@ -3245,6 +3322,10 @@ function getLastShow() {
 // ─────────────────────────────────────────────
 // STANDINGS
 // ─────────────────────────────────────────────
+function noSeasonHtml() {
+  return '<div class="no-season"><strong>No Season Configured</strong><p>Add the season’s shows and everything here fills in.</p>'
+    + '<button type="button" class="btn-primary" onclick="switchTab(\'settings\')">Set up shows</button></div>';
+}
 function renderStandings() {
   { const sp = document.getElementById('tab-shows'); if (sp && sp.classList.contains('active')) renderShows(); }   // same data, kept live while it's open
   const el = document.getElementById('standingsList');
@@ -3257,7 +3338,7 @@ function renderStandings() {
     { const n = document.getElementById('raceNote'); if (n) n.textContent = ''; }
     if (sc) sc.innerHTML = '';
     if (bn) bn.innerHTML = '';
-    el.innerHTML = `<div class="no-season"><strong>No Season Configured</strong><p>Go to Settings → Season Schedule to set up your shows.</p></div>`;
+    el.innerHTML = noSeasonHtml();
     return;
   }
   const show = logDefaultShow();
@@ -3285,7 +3366,7 @@ function renderStandings() {
   const onShow = isToday ? 'tonight' : 'on ' + (show ? esc(showName(show)) : 'the last show');
   el.innerHTML = totals.map((r, i) => {
     const sub = [r.tonight ? '<b>+' + r.tonight + '</b> ' + onShow : '',
-      i === 0 ? '' : (lead - r.pts).toLocaleString() + ' more feedings required'].filter(Boolean).join(' · ');
+      i === 0 ? '' : (lead - r.pts).toLocaleString() + ' more feedings required'].filter(Boolean).map(x => '<span>' + x + '</span>').join('');
     return `<div class="lb-row${i === 0 ? ' first' : ''}" style="${tcv(r.team)}">`
       + `<span class="lb-rank">${i + 1}</span><span class="lb-main">`
       + `<span class="lb-top"><span class="lb-name">${esc(TEAM_LABELS[r.team])}</span>${i === 0 && r.pts > 0 ? '<span class="lb-pace">On Track to Ryback</span>' : ''}</span>`
@@ -3351,7 +3432,9 @@ function showAllWrestlers() {
 function renderShowChart() {
   const el = document.getElementById('showChart');
   const shows = state.schedule.filter(s => TEAMS.some(t => getShowPts(t, showId(s)) > 0));
-  if (!shows.length) { el.innerHTML = '<div style="color:var(--muted);font-size:12px;font-family:var(--font);letter-spacing:2px;text-transform:uppercase;">No data yet</div>'; return; }
+  if (!shows.length) { el.innerHTML = ''; return; }
+  const box = el.parentElement;
+  const atEnd = !el.dataset.shows || box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
   let max = 1;
   shows.forEach(s => TEAMS.forEach(t => { max = Math.max(max, getShowPts(t, showId(s))); }));
   el.innerHTML = shows.map(show => {
@@ -3367,6 +3450,8 @@ function renderShowChart() {
       <div class="chart-col-label"><b>${{dynamite:'Dyn',collision:'Coll',ppv:'PPV'}[show.type] || esc(showLabel(show.type))}</b><span>${fmtShort(show.date)}</span></div>
     </div>`;
   }).join('');
+  // newest shows sit at the right-hand end; start there unless someone has scrolled back
+  if (atEnd && box.clientWidth) { box.scrollLeft = box.scrollWidth; el.dataset.shows = shows.length; }
 }
 
 // ─────────────────────────────────────────────
@@ -3826,7 +3911,9 @@ function renderLogHead() {
   const sh = logShow();
   const k = document.getElementById('lgKick'), n = document.getElementById('lgShow');
   if (k) k.textContent = sh ? (sh.date === todayISO() ? 'Now logging' : 'Logging') : 'No show';
-  if (n) n.textContent = sh ? showName(sh) : 'Set up a season';
+  if (n) n.textContent = sh ? showName(sh) : 'No season';
+  const d = document.getElementById('lgPick');
+  if (d) d.textContent = sh ? showDateTag(sh) : '—';
 }
 function renderLogTabs() {
   const tabs = document.getElementById('lgTabs');
@@ -3845,7 +3932,7 @@ function renderLogTabs() {
     const on = show && logPairRyai;
     sw.setAttribute('aria-checked', String(on));
     const pts = teamShowLive(ryTeam());
-    sw.querySelector('.lg-switch-txt span').textContent = on ? 'On · ' + (pts ? '+' + pts : '0') : 'Off';
+    sw.querySelector('.lg-switch-txt span').textContent = on ? (pts ? '+' + pts : '0') : 'Off';
   }
 }
 // What's logged for one wrestler on the open show, whether or not the team
@@ -3923,7 +4010,7 @@ function renderLog() {
   const teams = logGridTeams();
   if (!currentShowId) {
     cols.innerHTML = '';
-    grid.innerHTML = '<div class="lg-none">Add the season\'s shows in Settings to start logging.</div>';
+    grid.innerHTML = noSeasonHtml();
     return;
   }
   if (logQuery) {
@@ -4022,9 +4109,8 @@ function showRowHtml(show, opts) {
   const c = showLoggedCount(sid);
   const top = pts[0] && pts[0].p > 0 ? pts[0] : null;
   const meta = opts.future
-    ? fmtShort(show.date)
-    : fmtShort(show.date) + ' · ' + (top ? `<b style="${tcv(top.t)}">${esc(TEAM_LABELS[top.t])} won the night</b>` : 'nothing logged yet')
-;
+    ? esc(dayName(show.date)) + ', ' + fmtShort(show.date)
+    : fmtShort(show.date) + ' · ' + (top ? `<b style="${tcv(top.t)}">${esc(TEAM_LABELS[top.t])} won the night</b>` : 'nothing logged yet');
   return `<button type="button" class="sh-row${opts.future ? ' future' : ''}${sid === currentShowId ? ' cur' : ''}" style="--sc:${SHOW_TYPE_COLORS[show.type] || 'var(--gold)'}" onclick="openShow('${escAttr(sid)}')">`
     + `<span class="sh-type">${SHOW_TYPE_TAGS[show.type] || 'SHOW'}</span>`
     + `<span class="sh-main"><span class="sh-name">${esc(showName(show))}</span><span class="sh-meta">${meta}</span></span>`
@@ -4035,7 +4121,7 @@ function renderShows() {
   const el = document.getElementById('showsContent');
   if (!el) return;
   if (!state.schedule.length) {
-    el.innerHTML = `<div class="no-season"><strong>No Season Configured</strong><p>Go to Settings → Season Schedule to set up your shows.</p></div>`;
+    el.innerHTML = noSeasonHtml();
     return;
   }
   const today = todayISO();
@@ -4050,7 +4136,7 @@ function renderShows() {
   if (lead) {
     const c = showLoggedCount(showId(lead));
     html += `<button type="button" class="sh-next" onclick="openShow('${escAttr(showId(lead))}')">`
-      + `<span class="sh-next-main"><span class="hm-kick">${tonight ? '<span class="live-tag">LIVE</span>Tonight' : 'Next up · ' + esc(showDateTag(lead))}${tonight ? ' · ' + c.logged + ' of ' + c.total + ' logged' : ''}</span>`
+      + `<span class="sh-next-main"><span class="hm-kick">${tonight ? '<span class="live-tag">LIVE</span>Tonight<span class="nw">' + c.logged + ' of ' + c.total + ' logged</span>' : 'Next up<span class="nw">' + esc(showDateTag(lead)) + '</span>'}</span>`
       + `<span class="hm-show" style="display:block">${esc(showName(lead))}</span></span>`
       + `<span class="sh-next-go">${tonight ? 'Log it' : 'Open'}</span></button>`;
   }
@@ -4059,10 +4145,10 @@ function renderShows() {
       + ['all'].concat(types).map(t => `<button type="button" aria-pressed="${showsFilter === t}" onclick="setShowsFilter('${escAttr(t)}')">${t === 'all' ? 'All' : esc(showName({ type: t }))}</button>`).join('')
       + '</div>';
   }
-  html += `<section class="sh-sec"><div class="hm-h"><h2>Past shows</h2><small>tap to log or fix</small></div>`
+  html += `<section class="sh-sec"><div class="hm-h"><h2>Past Shows</h2><small>tap to log or fix</small></div>`
     + (past.length ? '<div class="sh-list">' + past.map(s => showRowHtml(s, {})).join('') + '</div>' : '<div class="hm-empty">No shows have aired yet.</div>')
     + '</section>';
-  if (later.length) html += `<section class="sh-sec"><div class="hm-h"><h2>Coming up</h2></div><div class="sh-list">`
+  if (later.length) html += `<section class="sh-sec"><div class="hm-h"><h2>Coming Up</h2></div><div class="sh-list">`
     + later.map(s => showRowHtml(s, { future: true })).join('') + '</div></section>';
   el.innerHTML = html;
 }
@@ -4115,13 +4201,13 @@ function renderRosters() {
         <div class="roster-team-header-left">
           <span class="roster-dot" style="background:${TEAM_COLORS[team]}"></span>
           <span class="roster-team-name">Team ${TEAM_LABELS[team]}</span>
-          <span class="roster-team-total">${['1st','2nd','3rd','4th'][place] || ''}${place > 0 ? ' · ' + back.toLocaleString() + ' more feedings required' : ' · leading'} · <span>${total.toLocaleString()}</span> pts</span>
+          <span class="roster-team-total"><span><b>${total.toLocaleString()}</b> pts · ${['1st','2nd','3rd','4th'][place] || ''}</span>${back > 0 ? '<span>' + back.toLocaleString() + ' more feedings required</span>' : ''}</span>
         </div>
         <button class="roster-edit-btn" id="redit_${team}" onclick="toggleRosterEdit('${team}')">Edit</button>
       </div>
       <div class="roster-body">${rows}</div>
       <div class="roster-save-row" id="rsaverow_${team}">
-        <button class="btn-primary" style="padding:10px 20px;font-size:13px;" onclick="saveRosterTeam('${team}')">Save ${TEAM_LABELS[team]}</button>
+        <button class="btn-primary" onclick="saveRosterTeam('${team}')">Save ${TEAM_LABELS[team]}</button>
         <span class="roster-save-msg" id="rsavemsg_${team}"></span>
       </div>
     </div>`;
@@ -4344,7 +4430,7 @@ function ppvBlockHtml() {
     '<div id="ppvMoments"></div>' +
     '<h4 class="ppv-h4">RyAI’s top picks now</h4>' +
     '<div id="ppvTop"></div>' +
-    '<button type="button" class="btn-secondary" style="margin-top:12px;font-size:12px;min-height:38px;" onclick="ppvReset()">Clear all ' + esc(RYAI_PPV.name) + ' results</button>' +
+    '<button type="button" class="btn-secondary btn-sm" style="margin-top:12px;" onclick="ppvReset()">Clear all ' + esc(RYAI_PPV.name) + ' results</button>' +
     '</div>';
 }
 
@@ -4520,38 +4606,34 @@ function renderDraftSetup(el) {
           <button type="button" role="radio" aria-checked="${!draftIsSnake(draftState)}" onclick="setDraftStyle('linear')"><b>Traditional</b><span>1-2-3-4 every round</span></button>
         </div>
         <h3 style="margin-top:16px">Draft Order</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Use the arrows to reorder. This is the Round 1 order${draftIsSnake(draftState) ? ' — it reverses every other round' : ' — every round goes in this order'}.</p>
+        <p class="help">Use the arrows to reorder. This is the Round 1 order${draftIsSnake(draftState) ? ' — it reverses every other round' : ' — every round goes in this order'}.</p>
         <div class="draft-order-list" id="draftOrderList"></div>
         <div id="draftOrderNote" class="draft-order-note"></div>
-        <button class="btn-secondary" style="margin-top:10px;font-size:12px;padding:8px 14px;" onclick="draftOrderFromLastSeason()">Set from last season’s standings</button>
+        <button class="btn-secondary btn-sm" style="margin-top:10px;" onclick="draftOrderFromLastSeason()">Set from last season’s standings</button>
       </div>
       <div class="settings-block">
         <h3>RyAI</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        <p class="help">
           Drafts for ${TEAM_LABELS[RYAI_DEFAULTS.team]} while he is away. On his turn it shows its
           pick and counts down from ${Math.round((ryaiConfig.countdownMs || 60000) / 1000)} seconds —
           anyone in the room can override before it commits.</p>
         <button class="${ryaiConfig.enabled ? 'btn-primary' : 'btn-secondary'}" onclick="ryaiToggle()">
           ${ryaiConfig.enabled ? '\u25cf RyAI is drafting' : '\u25cb RyAI is off'}</button>
-              <p style="font-size:13px;color:var(--muted);margin:16px 0 8px;">
+              <p class="help" style="margin-top:16px;">
           Roster news, one wrestler per line: <code>Adam Cole out</code>,
           <code>Adam Cole back</code>, <code>Kyle Fletcher +2 title feud</code>.</p>
-        <textarea id="ryaiUpdates" rows="4" placeholder="Adam Cole out"
-          style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;
-          padding:10px 12px;color:var(--text);font-family:var(--font);font-size:14px;"></textarea>
-        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+        <textarea id="ryaiUpdates" rows="4" placeholder="Adam Cole out"></textarea>
+        <div class="btn-row" style="margin-top:10px;">
           <button class="btn-secondary" onclick="ryaiSubmitUpdates()">Apply updates</button>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap;">
           <button class="btn-secondary" onclick="ryaiCopyAnalysis()">Copy season analysis</button>
-          <span id="ryaiAnalysisResult" style="font-family:var(--font);font-size:12px;"></span>
-          <span id="ryaiUpdateResult" style="font-family:var(--font);font-size:12px;"></span>
+          <span id="ryaiAnalysisResult" class="inline-msg"></span>
+          <span id="ryaiUpdateResult" class="inline-msg"></span>
         </div>
-</div>
+      </div>
       ${ppvBlockHtml()}
       <div class="settings-block">
         <h3>Party Mode</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        <p class="help">
           Put the draft on the TV while everyone picks from their phone. On the TV, open
           <code style="user-select:all;">${esc(tvLink().replace(/^https?:\/\//, ''))}</code>. It follows the draft live,
           reveals every pick full-screen and never changes anything, so it is safe to leave running.</p>
@@ -4561,20 +4643,20 @@ function renderDraftSetup(el) {
         <h3>Rounds</h3>
         <div class="form-row">
           <span class="form-label">Rounds</span>
-          <input type="number" id="draftRounds" min="1" max="${LETTERS.length}" value="${draftState.rounds}" style="width:80px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:15px;">
-          <span style="font-size:13px;color:var(--muted);font-family:var(--font);letter-spacing:1px;">${draftState.order.length} teams × rounds = ${totalPicks} total picks</span>
+          <input type="number" style="width:80px" id="draftRounds" min="1" max="${LETTERS.length}" value="${draftState.rounds}">
+          <span class="form-label">${draftState.order.length} teams × rounds = ${totalPicks} total picks</span>
         </div>
       </div>
       ${draftBackupAvailable() ? `
-      <div class="settings-block" style="border-color:rgba(245,196,0,0.35);">
-        <h3 style="color:var(--gold);">Cleared Draft</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${draftState.lastReset.picks.length} picks were cleared from the board. Ended by mistake? Bring them back and carry on.</p>
+      <div class="settings-block">
+        <h3>Cleared Draft</h3>
+        <p class="help">${draftState.lastReset.picks.length} picks were cleared from the board. Ended by mistake? Bring them back and carry on.</p>
         <button class="btn-primary" onclick="restoreDraft()">↩ Restore ${draftState.lastReset.picks.length} picks</button>
       </div>` : ''}
       ${draftState.picks.length > 0 ? `
-      <div class="settings-block" style="border-color:rgba(232,50,74,0.3);">
-        <h3 style="color:var(--red);">Previous Draft Found</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${draftState.picks.length} picks already recorded. Starting a new draft will clear them.</p>
+      <div class="settings-block">
+        <h3>Previous Draft Found</h3>
+        <p class="help">${draftState.picks.length} picks already recorded. Starting a new draft will clear them.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-primary" onclick="resumeDraft()">Resume Draft</button>
           <button class="btn-secondary" onclick="clearAndStartDraft()">Start Fresh</button>
@@ -6770,7 +6852,6 @@ function renderDraftLive(el, opts) {
   }
 
   const { team, round, pick } = getCurrentPicker();
-  const remaining = totalPicks - draftState.picks.length;
 
   // Build board
   const boardRows = Array.from({ length: draftState.rounds }, (_, r) => {
@@ -6783,7 +6864,7 @@ function renderDraftLive(el, opts) {
     <div class="draft-board">
       <div class="draft-board-header">
         <span class="draft-board-title">Draft Board</span>
-        <span style="font-size:12px;color:var(--muted);font-family:var(--font);letter-spacing:1px;">${draftState.picks.length}/${totalPicks} picks</span>
+        <span class="draft-board-count">${draftState.picks.length}/${totalPicks} picks</span>
       </div>
       <div class="draft-board-grid">
         ${draftState.order.map(t => `<div class="draft-board-col-header" style="color:${TEAM_INK[t]}">${TEAM_LABELS[t]}</div>`).join('')}
@@ -6792,7 +6873,7 @@ function renderDraftLive(el, opts) {
           const pickNum = isSnakeReversed
             ? ri * draftState.order.length + (draftState.order.length - ci)
             : ri * draftState.order.length + ci + 1;
-          return `<div class="draft-board-cell ${cell ? '' : 'pick-num'}${!cell && pickNum === pick ? ' on-clock' : ''}">${cell ? esc(cell) : pickNum}</div>`;
+          return `<div class="draft-board-cell ${cell ? '' : 'pick-num'}${!cell && pickNum === pick ? ' on-clock' : ''}"${cell ? ` title="${escAttr(cell)}"` : ''}>${cell ? esc(shortName(cell)) : pickNum}</div>`;
         }).join('')).join('')}
       </div>
     </div>`;
@@ -6800,7 +6881,7 @@ function renderDraftLive(el, opts) {
   el.innerHTML = `
     <div class="draft-live">
       <div class="draft-on-clock ${team}" style="${tcv(team)}">
-        <div class="draft-clock-round">Round ${round} · Pick ${pick} of ${totalPicks} · ${remaining} remaining</div>
+        <div class="draft-clock-round">Round ${round} · Pick ${pick} of ${totalPicks}</div>
         <div class="draft-clock-label">On the Clock</div>
         <div class="draft-clock-name ${team}">${TEAM_LABELS[team]}</div>
         <div class="draft-input-row">
@@ -6811,14 +6892,12 @@ function renderDraftLive(el, opts) {
         </div>
         <div id="ryaiPanel"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;min-height:28px;">
-        <span id="draftSaveStatus" style="font-family:var(--font);font-size:12px;letter-spacing:1px;color:var(--teal);"></span>
-        <span style="display:flex;gap:8px;align-items:center;">
+      <div class="draft-tools">
+        <span id="draftSaveStatus" class="inline-msg"></span>
         ${draftState.picks.length > 0 ? `
-        <button class="btn-secondary" style="font-size:11px;padding:6px 12px;" onclick="undoLastPick()">↩ Undo Last Pick</button>` : ''}
-        <button class="btn-secondary" style="font-size:11px;padding:6px 12px;" onclick="tvOpen()" title="Open the big-screen view">TV view</button>
-        <button class="btn-secondary" style="font-size:11px;padding:6px 12px;" onclick="resetDraft()">End Draft</button>
-        </span>
+        <button class="btn-secondary btn-sm" onclick="undoLastPick()">↩ Undo Last Pick</button>` : ''}
+        <button class="btn-secondary btn-sm" onclick="tvOpen()" title="Open the big-screen view">TV view</button>
+        <button class="btn-secondary btn-sm" onclick="resetDraft()">End Draft</button>
       </div>
       <div><div class="section-title" style="font-size:19px;margin-bottom:8px"><span>Top</span> Picks</div>
         <ol class="draft-picks">${tvPwiPicks(draftState.picks.length).list.slice(0, 5).map((e, i) => `<li><span class="rk">${i + 1}</span><span class="nm">${esc(e.name)}</span></li>`).join('')}</ol></div>
@@ -6912,7 +6991,7 @@ function renderDraftComplete(el) {
           ${Array.from({ length: draftState.rounds }, (_, r) => {
             const roundPicks = {};
             draftState.picks.filter(p => p.round === r + 1).forEach(p => { roundPicks[p.team] = p.wrestler; });
-            return draftState.order.map(t => `<div class="draft-board-cell">${roundPicks[t] ? esc(roundPicks[t]) : '—'}</div>`).join('');
+            return draftState.order.map(t => `<div class="draft-board-cell" title="${escAttr(roundPicks[t] || '')}">${roundPicks[t] ? esc(shortName(roundPicks[t])) : '—'}</div>`).join('');
           }).join('')}
         </div>
       </div>
@@ -7008,6 +7087,8 @@ async function restoreDraft() {
 // ─────────────────────────────────────────────
 // SWAPS
 // ─────────────────────────────────────────────
+// Stored as ISO; anything else (older hand-entered text) is shown as it is.
+function niceDate(d) { return /^\d{4}-\d\d-\d\d$/.test(d || '') ? fmtShort(d) : String(d || ''); }
 function getSwapState() {
   if (!state.swaps) state.swaps = { tokens: { maria:0, ryan:0, josh:0, erik:0 }, history: [] };
   if (!state.swaps.tokens) state.swaps.tokens = { maria:0, ryan:0, josh:0, erik:0 };
@@ -7039,15 +7120,15 @@ function renderSwaps() {
 
   // Deadline notice
   const deadlineHTML = nextShow
-    ? `<div style="background:rgba(240,180,41,0.08);border:1px solid rgba(240,180,41,0.2);border-radius:8px;padding:10px 14px;font-size:12px;font-family:var(--font);letter-spacing:1px;color:var(--muted);margin-bottom:14px;">
-        Tokens must be used before: <b style="color:var(--gold)">${showLabel(nextShow.type)} — ${fmtDate(nextShow.date)}</b>
+    ? `<div class="notice">
+        Tokens must be used before <b>${showLabel(nextShow.type)} — ${fmtDate(nextShow.date)}</b>
        </div>`
     : '';
 
   // Teams with tokens can use them
   const teamsWithTokens = TEAMS.filter(t => (sw.tokens[t] || 0) > 0);
   const useSection = teamsWithTokens.length > 0 ? `
-    <div class="swap-use-section" style="margin-bottom:16px;">
+    <div class="swap-use-section">
       <h3>Use a Swap Token</h3>
       ${deadlineHTML}
       <div class="swap-form-row">
@@ -7068,12 +7149,9 @@ function renderSwaps() {
         <input class="swap-input" id="swapNewName" placeholder="New wrestler name…" oninput="updateSwapPreview()">
       </div>
       <div class="swap-preview" id="swapPreview"></div>
-      <button class="btn-primary" onclick="executeSwap()">Execute Swap</button>
-      <span id="swapMsg" style="margin-left:10px;font-size:12px;font-family:var(--font);display:none;"></span>
+      <div class="btn-row"><button class="btn-primary" onclick="executeSwap()">Execute Swap</button> <span id="swapMsg" class="inline-msg" style="display:none;"></span></div>
     </div>` : `
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center;color:var(--muted);font-family:var(--font);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">
-      No tokens available — grant one above
-    </div>`;
+    <div class="settings-block"><p class="help" style="margin:0;">Nobody has a swap token right now. Grant one above to open a swap.</p></div>`;
 
   // History
   const historyHTML = sw.history.length > 0 ? `
@@ -7084,7 +7162,7 @@ function renderSwaps() {
           <div class="swap-history-item">
             <div class="swap-history-top">
               <span class="swap-history-team" style="color:${TEAM_INK[h.team]}">${TEAM_LABELS[h.team]}</span>
-              <span class="swap-history-date">${h.date}${h.show ? ' · ' + h.show : ''}</span>
+              <span class="swap-history-date">${esc(niceDate(h.date))}${h.show ? ' · for ' + esc(h.show) : ''}</span>
             </div>
             <div class="swap-history-detail">
               Slot ${h.slot.toUpperCase()} · <b>${esc(h.oldWrestler || '—')}</b><span class="arrow">→</span><b>${esc(h.newWrestler)}</b>
@@ -7102,7 +7180,7 @@ function renderSwaps() {
           <div class="award-item">
             <img class="plate" src="belt.png?v=1" alt="">
             <span><b style="color:${TEAM_INK[a.team] || 'var(--text)'}">${esc(TEAM_LABELS[a.team] || a.team)}</b> topped <b>${esc(a.event || 'a show')}</b>${a.score ? ' (' + esc(a.score) + ')' : ''} · +1 token</span>
-            <span class="award-date">${esc(a.date || '')}</span>
+            <span class="award-date">${esc(niceDate(a.date))}</span>
           </div>`).join('')}
       </div>
     </div>` : '';
@@ -7112,7 +7190,7 @@ function renderSwaps() {
     ${roastSectionHTML()}
     <div class="settings-block">
       <h3>Swap Tokens — Commissioner</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Grant tokens to teams that earn them. Teams must use their token before the next show.</p>
+      <p class="help">Grant tokens to teams that earn them. Teams must use their token before the next show.</p>
       <div class="swap-token-grid">${tokenCards}</div>
     </div>
     ${useSection}
@@ -7415,6 +7493,8 @@ function switchArchive(sub, btn) {
   activeArchiveSub = sub;
   document.querySelectorAll('#archiveSubTabs .filter-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  // the row scrolls sideways on phones; bring a half-hidden tab fully into view (sideways only)
+  { const row = btn.parentElement; row.scrollTo({ left: btn.offsetLeft - row.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }
   document.querySelectorAll('.archive-panel').forEach(p => p.classList.remove('active-archive'));
   document.getElementById(`archive${sub.charAt(0).toUpperCase()+sub.slice(1)}`).classList.add('active-archive');
   renderArchiveSub(sub);
@@ -7671,7 +7751,7 @@ function archiveGetWrestlerPts(data, team, letter) {
 function renderArchiveTrophy() {
   const el = document.getElementById('archiveTrophy');
   if (!Object.keys(archiveData).length) {
-    el.innerHTML = `<div style="background:var(--card);border:1px solid rgba(240,180,41,0.2);border-radius:12px;padding:28px;text-align:center;"><strong style="color:var(--gold);display:block;font-family:var(--font);font-size:15px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Trophy Case Empty</strong><p style="font-size:13px;color:var(--muted);">Add past seasons in the Seasons tab.</p></div>`;
+    el.innerHTML = `<div class="no-season"><strong>Trophy Case Empty</strong><p>Add past seasons in the Seasons tab.</p></div>`;
     return;
   }
   const sorted = Object.entries(archiveData).sort(([a],[b]) => {
@@ -7686,12 +7766,12 @@ function renderArchiveTrophy() {
       return `<div class="archive-card">
         <div class="archive-trophy-icon"><img class="plate" src="belt.png?v=1" alt=""></div>
         <div class="archive-season-label">${esc(data.seasonName||name)} · Top Scorer</div>
-        <div class="archive-champ-name" style="color:var(--gold-light)">${esc(champ?.name||'Unknown')}</div>
-        <div class="archive-champ-pts">${champ?.pts||0} <span style="font-family:var(--font);font-size:14px;color:var(--muted);letter-spacing:2px;">PTS</span></div>
+        <div class="archive-champ-name">${esc(champ?.name||'Unknown')}</div>
+        <div class="archive-champ-pts">${(champ?.pts||0).toLocaleString()} <small>pts</small></div>
         ${top3.slice(1).map((w,i)=>`<div class="archive-runner-up">
           <span class="archive-runner-rank">${i+2}</span>
           <span class="archive-runner-name" style="color:var(--text)">${esc(w.name)}</span>
-          <span class="archive-runner-pts">${w.pts} pts</span>
+          <span class="archive-runner-pts">${(w.pts||0).toLocaleString()} <small>pts</small></span>
         </div>`).join('')}
       </div>`;
     }
@@ -7701,11 +7781,11 @@ function renderArchiveTrophy() {
       <div class="archive-trophy-icon"><img class="plate" src="belt.png?v=1" alt=""></div>
       <div class="archive-season-label">${esc(data.seasonName||name)} · Season Champion</div>
       <div class="archive-champ-name" style="color:${TEAM_INK[champ.team]}">${TEAM_LABELS[champ.team]}</div>
-      <div class="archive-champ-pts">${champ.pts} <span style="font-family:var(--font);font-size:14px;color:var(--muted);letter-spacing:2px;">PTS</span></div>
+      <div class="archive-champ-pts">${champ.pts.toLocaleString()} <small>pts</small></div>
       ${totals.slice(1).map((item,i)=>`<div class="archive-runner-up">
         <span class="archive-runner-rank">${i+2}</span>
         <span class="archive-runner-name" style="color:${TEAM_INK[item.team]}">${TEAM_LABELS[item.team]}</span>
-        <span class="archive-runner-pts">${item.pts} pts</span>
+        <span class="archive-runner-pts">${item.pts.toLocaleString()} <small>pts</small></span>
       </div>`).join('')}
     </div>`;
   }).join('');
@@ -7740,16 +7820,15 @@ function renderArchiveHof() {
   }
   const sorted = Object.values(allTime).sort((a,b)=>b.pts-a.pts);
   if (!sorted.length) { el.innerHTML = '<div class="empty">No points recorded yet</div>'; return; }
-  const rankColors = ['var(--gold)','#6B6B6B','#9A5B1E'];
   el.innerHTML = `
-    <div style="font-family:var(--font);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">${sorted.length} wrestlers · ${Object.keys(archiveData).length} seasons</div>
+    <div class="arch-note">${sorted.length} wrestlers · ${Object.keys(archiveData).length} seasons</div>
     ${sorted.slice(0,20).map((w,i) => {
       const teamColor = (w.team && TEAMS.includes(w.team)) ? TEAM_COLORS[w.team] : 'var(--muted)';
       const teamLabel = (w.team && TEAMS.includes(w.team)) ? TEAM_LABELS[w.team]+' · ' : '';
-      return `<div class="archive-hof-row">
-      <div class="archive-hof-rank" style="color:${rankColors[i]||'var(--muted)'}">${i+1}</div>
+      return `<div class="archive-hof-row${i < 3 ? ' top' : ''}">
+      <div class="archive-hof-rank">${i+1}</div>
       <div class="archive-hof-dot" style="background:${teamColor}"></div>
-      <div style="flex:1;min-width:0;">
+      <div class="archive-hof-main">
         <div class="archive-hof-name">${esc(w.name)}</div>
         <div class="archive-hof-team">${teamLabel}${w.seasons} season${w.seasons>1?'s':''}</div>
       </div>
@@ -7772,22 +7851,22 @@ function renderArchiveVault() {
   if (!activeArchiveVault || !archiveData[activeArchiveVault]) activeArchiveVault = sortedNames[0];
   // Season name goes in a data attribute, not spliced into the handler string —
   // a name containing an apostrophe ("Road Chip '25") broke the onclick outright.
-  const tabs = sortedNames.map(name => `<button class="filter-tab ${name===activeArchiveVault?'active':''}" style="white-space:nowrap;" data-season="${escAttr(name)}" onclick="selectArchiveVault(this.dataset.season, this)">${esc(archiveData[name].seasonName||name)}</button>`).join('');
+  const tabs = sortedNames.map(name => `<button class="filter-tab ${name===activeArchiveVault?'active':''}" data-season="${escAttr(name)}" onclick="selectArchiveVault(this.dataset.season, this)">${esc(archiveData[name].seasonName||name)}</button>`).join('');
   const data = archiveData[activeArchiveVault];
 
   if (data.isHistorical) {
     // Historical format — show wrestler leaderboard
     const wrestlers = (data.wrestlers || []).slice(0, 20);
     el.innerHTML = `
-      <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;-webkit-overflow-scrolling:touch;">${tabs}</div>
-      <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;">Top Scorers <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+      <div class="filter-row">${tabs}</div>
+      <div class="hm-h"><h2>Top Scorers</h2></div>
       ${wrestlers.map((w,i) => `
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:7px;">
-          <div style="font-family:var(--font);font-weight:800;font-size:22px;color:${i===0?'var(--gold)':i===1?'#6B6B6B':i===2?'#9A5B1E':'var(--muted)'};min-width:28px;">${i+1}</div>
-          <div style="flex:1;font-size:14px;font-weight:500;">${esc(w.name)}</div>
-          <div style="font-family:var(--font);font-weight:800;font-size:28px;color:var(--gold);">${w.pts}</div>
+        <div class="archive-hof-row${i < 3 ? ' top' : ''}">
+          <div class="archive-hof-rank">${i+1}</div>
+          <div class="archive-hof-name">${esc(w.name)}</div>
+          <div class="archive-hof-pts">${w.pts}</div>
         </div>`).join('')}
-      ${data.wrestlers?.length > 20 ? `<div style="text-align:center;font-family:var(--font);font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding:12px;">+${data.wrestlers.length - 20} more wrestlers</div>` : ''}`;
+      ${data.wrestlers?.length > 20 ? `<div class="arch-note" style="text-align:center;">+${data.wrestlers.length - 20} more wrestlers</div>` : ''}`;
     return;
   }
 
@@ -7800,35 +7879,26 @@ function renderArchiveVault() {
     return scores[t]?.[sid] && LETTERS.some(l => scores[t][sid]?.[l] && ACCOMPLISHMENTS.some(a=>getCount(scores[t][sid][l],a.key)>0));
   }));
   el.innerHTML = `
-    <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;-webkit-overflow-scrolling:touch;">${tabs}</div>
-    <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;">Final Standings <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+    <div class="filter-row">${tabs}</div>
+    <div class="hm-h"><h2>Final Standings</h2></div>
     ${totals.map((item,i)=>`
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <div style="font-family:var(--font);font-weight:800;font-size:24px;color:var(--muted);min-width:24px;">${i+1}</div>
-        <div style="width:4px;height:36px;border-radius:2px;background:${TEAM_COLORS[item.team]};flex-shrink:0;"></div>
-        <div style="flex:1;">
-          <div style="font-family:var(--font);font-weight:800;font-size:22px;letter-spacing:2px;color:${TEAM_INK[item.team]}">${TEAM_LABELS[item.team]}</div>
-        </div>
-        <div style="font-family:var(--font);font-weight:800;font-size:36px;color:var(--gold);">${item.pts}</div>
-      </div>`).join('')}
-    <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:16px 0 10px;display:flex;align-items:center;gap:8px;">Show Breakdown <span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+      <div class="vault-place" style="${tcv(item.team)}"><i>${i+1}</i><b>${TEAM_LABELS[item.team]}</b><span>${item.pts.toLocaleString()}</span></div>`).join('')}
+    <div class="hm-h"><h2>Show Breakdown</h2></div>
     ${showsWithData.length ? `
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;">
-      <div class="archive-show-row" style="background:var(--surface);">
-        <span class="archive-show-date" style="color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;">Show</span>
-        <span style="flex:1"></span>
-        ${TEAMS.map(t=>`<span style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${TEAM_INK[t]};min-width:44px;text-align:center;">${TEAM_LABELS[t]}</span>`).join('')}
-      </div>
+    <div class="vault-table">
+      <div class="vault-row head"><span style="--tci:var(--muted)">Show</span><i></i>${TEAMS.map(t=>`<span style="${tcv(t)}">${TEAM_LABELS[t]}</span>`).join('')}</div>
       ${showsWithData.map(show => {
         const sid=`${show.date}_${show.type}`;
-        return `<div class="archive-show-row">
-          <span class="archive-show-date">${fmtShort(show.date)}</span>
+        const pts = TEAMS.map(t => {
+          let p=0;
+          if(scores[t]?.[sid]) for(const l of LETTERS) if(scores[t][sid][l]) for(const a of ACCOMPLISHMENTS) p+=getCount(scores[t][sid][l],a.key)*a.pts;
+          return p;
+        });
+        const best = Math.max(...pts);
+        return `<div class="vault-row">
+          <span>${fmtShort(show.date)}</span>
           <span class="archive-show-pill ${show.type}">${show.type==='ppv'?'PPV':show.type==='collision'?'Col':'Dyn'}</span>
-          ${TEAMS.map(t=>{
-            let pts=0;
-            if(scores[t]?.[sid]) for(const l of LETTERS) if(scores[t][sid][l]) for(const a of ACCOMPLISHMENTS) pts+=getCount(scores[t][sid][l],a.key)*a.pts;
-            return `<span style="font-family:var(--font);font-weight:800;font-size:16px;color:${pts>0?TEAM_INK[t]:'var(--muted)'};min-width:44px;text-align:center;">${pts||'—'}</span>`;
-          }).join('')}
+          ${TEAMS.map((t,k)=>`<span${pts[k] && pts[k]===best ? ` class="won" style="${tcv(t)}"` : ''}>${pts[k]||'—'}</span>`).join('')}
         </div>`;
       }).join('')}
     </div>` : '<div class="empty">No show data recorded yet</div>'}`;
@@ -7874,18 +7944,18 @@ function renderArchiveShame() {
   const totalWrestlers = Object.keys(allTime).length;
 
   el.innerHTML = `
-    <div style="font-family:var(--font);font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">${sorted.length} wrestlers · ${Object.keys(archiveData).length} seasons</div>
+    <div class="arch-note">${sorted.length} wrestlers · ${Object.keys(archiveData).length} seasons</div>
     ${sorted.map((w,i) => {
       const teamColor = (w.team && TEAMS.includes(w.team)) ? TEAM_COLORS[w.team] : 'var(--muted)';
       const teamLabel = (w.team && TEAMS.includes(w.team)) ? TEAM_LABELS[w.team]+' · ' : '';
-      return `<div class="archive-hof-row" style="border-color:rgba(232,50,74,0.15);">
-      <div style="font-family:var(--font);font-weight:800;font-size:24px;color:var(--red);opacity:0.7;min-width:36px;text-align:center;">${totalWrestlers - i}</div>
+      return `<div class="archive-hof-row${i < 3 ? ' top shame' : ''}">
+      <div class="archive-hof-rank">${totalWrestlers - i}</div>
       <div class="archive-hof-dot" style="background:${teamColor}"></div>
-      <div style="flex:1;min-width:0;">
+      <div class="archive-hof-main">
         <div class="archive-hof-name">${esc(w.name)}</div>
         <div class="archive-hof-team">${teamLabel}${w.seasons} season${w.seasons>1?'s':''}</div>
       </div>
-      <div class="archive-hof-pts" style="color:var(--red);opacity:0.8;">${w.pts}</div>
+      <div class="archive-hof-pts">${w.pts}</div>
     </div>`;}).join('')}`;
 }
 
@@ -7900,31 +7970,34 @@ function renderArchiveSeasons() {
       ? 'season id · ' + s.league + (s.sourceUrl ? ' · copied from sheet' : '')
       : 'Google Sheet · ' + s.url;
     return `
-        <div class="archive-season-url-row" style="flex-wrap:wrap;">
-          <span class="archive-season-url-name">${esc(s.name)}</span>
-          <span class="archive-season-url-val" title="${escAttr(s.url || s.sourceUrl || s.league)}">${esc(where)}${live ? ' · being played now' : ''}${failedKeys.has(key) ? ' · <span style="color:var(--red)">could not load</span>' : ''}</span>
-          ${s.url && !s.league ? `<button class="btn-secondary" style="font-size:11px;padding:4px 10px;" data-key="${escAttr(key)}" onclick="importSheetSeason(this.dataset.key)">Copy to database</button>` : ''}
-          ${finalBackupCell(s, key, live)}
+        <div class="season-row">
+          <div>
+            <b>${esc(s.name)}</b>
+            <small title="${escAttr(s.url || s.sourceUrl || s.league)}">${esc(where)}</small>
+            ${live ? '<small class="ok">Being played now</small>' : ''}${failedKeys.has(key) ? '<small class="bad">Could not load</small>' : ''}
+            ${s.url && !s.league ? `<button class="btn-secondary btn-sm" data-key="${escAttr(key)}" onclick="importSheetSeason(this.dataset.key)">Copy to database</button>` : ''}
+            ${finalBackupCell(s, key, live)}
+          </div>
           <button class="archive-del-btn" data-key="${escAttr(key)}" onclick="removeArchiveSeason(this.dataset.key)" aria-label="Remove ${escAttr(s.name)}">✕</button>
         </div>`;
   };
   el.innerHTML = `
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;">
-      <div style="font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Connected Seasons</div>
+    <div class="settings-block">
+      <h3>Connected Seasons</h3>
       <div id="archiveSeasonList">${archiveSeasons.length ? archiveSeasons.map(row).join('') : '<div class="empty" style="padding:12px;">No seasons yet</div>'}</div>
       ${sheetOnly.length ? `
-      <p style="font-size:12px;color:var(--muted);margin:12px 0 8px;">Seasons still on Google Sheets load through Apps Script, which is slow. Copying one into the database is read-only on the sheet — nothing there is changed or deleted, and the sheet stays as a fallback.</p>
-      ${sheetOnly.length > 1 ? `<button class="btn-secondary" style="font-size:12px;" onclick="importAllSheetSeasons()">Copy all ${sheetOnly.length} sheet seasons</button>` : ''}` : ''}
-      <div id="archiveImportMsg" style="font-size:12px;font-family:var(--font);letter-spacing:0.5px;margin-top:8px;display:none;white-space:pre-line;"></div>
+      <p class="help" style="margin-top:12px;">Seasons still on Google Sheets load through Apps Script, which is slow. Copying one into the database is read-only on the sheet — nothing there is changed or deleted, and the sheet stays as a fallback.</p>
+      ${sheetOnly.length > 1 ? `<button class="btn-secondary btn-sm" onclick="importAllSheetSeasons()">Copy all ${sheetOnly.length} sheet seasons</button>` : ''}` : ''}
+      <div id="archiveImportMsg" class="inline-msg" style="margin-top:8px;display:none;white-space:pre-line;"></div>
     </div>
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;">
-      <div style="font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Add a Past Season</div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Enter a season id from this database (e.g. road-chip), or the Apps Script URL of a season played on its own Google Sheet. The list is shared, so everyone's app sees it.</p>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <input type="text" id="archiveNewName" placeholder="Season name (e.g. Road Chip)" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:14px;">
-        <input type="text" id="archiveNewUrl" placeholder="Season id, or Apps Script URL" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:14px;">
+    <div class="settings-block">
+      <h3>Add a Past Season</h3>
+      <p class="help">Enter a season id from this database (e.g. road-chip), or the Apps Script URL of a season played on its own Google Sheet. The list is shared, so everyone's app sees it.</p>
+      <div class="field-stack">
+        <input type="text" id="archiveNewName" placeholder="Season name (e.g. Road Chip)">
+        <input type="text" id="archiveNewUrl" placeholder="Season id, or Apps Script URL">
         <button class="btn-primary" onclick="addArchiveSeason()">Add Season</button>
-        <div id="archiveAddMsg" style="font-size:12px;font-family:var(--font);letter-spacing:1px;display:none;"></div>
+        <div id="archiveAddMsg" class="inline-msg" style="display:none;"></div>
       </div>
     </div>`;
 }
@@ -7936,10 +8009,10 @@ function finalBackupCell(s, key, live) {
   if (!s.league || s.sourceUrl || live || !backupUrl) return '';
   const rec = archiveFinals[slugLeague(s.league)];
   if (rec && rec.sheet) {
-    return `<span class="archive-season-url-val" style="flex-basis:100%;color:var(--teal);">✓ permanent backup · ${esc(rec.sheet)}</span>`;
+    return `<small class="ok">✓ permanent backup · ${esc(rec.sheet)}</small>`;
   }
   if (!archiveRequested || archiveLoading) return '';
-  return `<button class="btn-secondary" style="font-size:11px;padding:4px 10px;" data-key="${escAttr(key)}" onclick="saveFinalBackup(this.dataset.key)">Save final backup</button>`;
+  return `<button class="btn-secondary btn-sm" data-key="${escAttr(key)}" onclick="saveFinalBackup(this.dataset.key)">Save final backup</button>`;
 }
 
 async function addArchiveSeason() {
@@ -8224,6 +8297,8 @@ function setLogMode(on) {
 })();
 
 async function switchTab(name) {
+  // All tabs share one scroller; without this a tab opens wherever the last one was left.
+  if (name !== currentTabName) { const m = document.querySelector('main'); if (m) m.scrollTop = 0; }
   currentTabName = name;
   // Paint the new tab first so the tap feels instant, then do the slow work.
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -8252,6 +8327,7 @@ async function switchTab(name) {
 
   if (name === 'settings') _applySettingsTab();
   if (name === 'shows') renderShows();
+  if (name === 'leaderboard') renderShowChart();
   if (name === 'draft') renderDraft();
   if (name === 'swaps') renderSwaps();
   if (name === 'archive') {
