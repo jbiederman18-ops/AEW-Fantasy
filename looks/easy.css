@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap');
+@import url('clean.css');
+/* EASY NIGHT: quiet and tidy. One white sheet, thin lines, colour only where it says who. */
+:root{--bg:#F1F0EE;--card:#fff;--surface:#F7F6F4;--ink:#1E1C1F;--text:#1E1C1F;--muted:#69656C;--line:#ECEAE7;--line-2:#CFCBC6;--edge:#E0DDD9;--red:#CF2A33;--ryback:#CF2A33;--belt:#F4C542;--row:#fff;--track:#ECEAE7;--t2:#F1F0EE;--t2i:#1E1C1F;--t3:#FBE1E1;--t3i:#9C1720;--tag-bg:#fff;--tag-fg:#1E1C1F;--dynamite:#F7DA85;--collision:#C4DAFB;--ppv:#F9C5D6;
+--r-tag:7px;--r:12px;--r-card:20px;--font:'Figtree',system-ui,sans-serif}
+.logo-aew{font-weight:500;color:var(--muted)}.logo-aew em{font-size:28px;font-weight:800;text-transform:none;letter-spacing:-.04em;color:var(--ink);line-height:1.05}.logo-season{background:none;padding:0;font-weight:600}
+nav{border-top:1px solid var(--edge)}nav button{font-weight:500}nav button.active{font-weight:700;color:#CF2A33}nav button.nav-log{border:0;border-radius:50%;flex-basis:62px;height:62px;margin-top:-14px}
+.section-title{font-weight:700;font-size:32px}.hm-h h2,.chart-header,.wrestler-wrap-header h3,.settings-block h3,.swap-use-section h3{font-weight:700;font-size:20px;letter-spacing:-.02em}.hm-h small{font-weight:500}.hm-h button{font-weight:600;text-decoration:none}
+#standingsList{border:0;padding:0;gap:0;overflow:hidden}.lb-row{background:none;border-radius:0;padding:14px 18px;border-top:1px solid var(--line)}
+.lb-rank,.lb-row.first .lb-rank{border:0;background:var(--tct);color:var(--tci);border-radius:50%;width:38px;height:38px;font-size:16px;font-weight:700}
+.lb-name{font-size:19px;font-weight:700}.lb-pts{font-size:27px;font-weight:600}.lb-bar{height:5px}.lb-sub{font-weight:500}.lb-sub b{font-weight:700}
+.lb-row.first{background:var(--tct);border:0;padding:22px 18px;grid-template-columns:38px minmax(0,1fr) auto}.lb-row.first .lb-rank{background:var(--tc);color:#1E1C1F}.lb-row.first .lb-name{font-size:28px}.lb-row.first .lb-pts{font-size:44px;font-weight:700}.lb-row.first .lb-bar{background:#fff}.lb-pace{font-weight:600;border-radius:99px;padding:4px 10px}.lb-row.first+.lb-row{border:0}
+.hm-tonight,.sh-next{border:0;background:#fff;color:var(--ink);padding:18px}.hm-kick{color:var(--muted);font-weight:500}.hm-show{color:var(--ink);font-weight:700;font-size:26px}.live-tag{background:#CF2A33;color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}.live-tag::before{background:#fff}.sh-next-go{border:0;background:#CF2A33;color:#fff;border-radius:99px;font-weight:600;font-size:15px}
+.chart-card,.wrestler-wrap,.settings-block,.swap-use-section,#hmScorers,#hmNights,.sh-row,.roster-team-block{border:0}.bn-name{font-weight:600}.bn-pts,.wr-pts,.roster-pts-view,.sh-pts b{font-weight:600}.chart-bar{border-radius:3px 3px 0 0}
+.filter-tab,.sh-filter button{border-radius:99px;font-weight:600}.sh-type{border:0;font-weight:600}.sh-name{font-weight:700;font-size:17px}.sh-meta b{font-weight:600}.sh-row.cur{outline:2px solid #CF2A33}.sh-row.future{background:none;border:1px solid var(--edge)}
+.lg-show{font-size:27px;font-weight:700}.lg-kick{color:var(--muted);font-weight:500}.lg-row,.lg-row.open{border-radius:14px}.lg-row{border-color:transparent}.lg-rowhead{border-radius:14px 14px 0 0}.lg-row .nm b{font-weight:600}
+.lg-chip{border-radius:11px;font-weight:600}.lg-chip .p{border-radius:0 10px 10px 0;font-weight:700}.lg-chip .p.t1{background:none}.lg-chip .p::before{display:none}.lg-chip.on{border-color:var(--tc)}.lg-grp-h,.lg-sec{font-weight:700}.lg-tag{border-radius:99px;padding-left:12px;font-weight:600}.lg-tag .x{border-radius:50%}
+.lg-tab,.rr-tabs button{font-weight:600}.lg-tab[aria-selected="true"],.rr-tabs button[aria-selected="true"]{background:var(--tct);border-color:var(--tc)}.lg-knob,.lg-knob::after{border-radius:99px}
+.roster-team-header{border:0}.roster-team-name{font-weight:700}.roster-edit-btn{border:0;border-radius:99px;font-weight:600}.roster-team-total{font-weight:500}
+.btn-primary,.btn-secondary{border-radius:99px;font-weight:600}.btn-primary{border:0}

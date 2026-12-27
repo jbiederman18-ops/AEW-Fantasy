@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap');
+@import url('clean.css');
+@import url('dark.css');
+/* BIG SCREEN: the entrance video wall. LED grid, wide type, each team's colour as stage light. */
+:root{--bg:#0D0818;--card:#1B1430;--surface:#251C40;--ink:#fff;--text:#fff;--muted:#BDB3D6;--line:rgba(255,255,255,.12);--line-2:#5B4F7C;--edge:rgba(255,255,255,.17);--red:#FF4B5C;--ryback:#E5273C;--belt:#fff;--gold:#FFC65C;--teal:#4FE3C5;--on:#0D0818;
+--row:#1B1430;--track:rgba(255,255,255,.16);--t2:#33284F;--t2i:#fff;--t3:#fff;--t3i:#0D0818;--tag-bg:#fff;--tag-fg:#0D0818;--notice:#251C40;--toast:#fff;--toast-i:#0D0818;--tint-ryan:#152A52;--ink-ryan:#8CB8FF;--dynamite:#fff;
+--r-tag:4px;--r:8px;--r-card:12px;--font:'Archivo',system-ui,sans-serif}
+body{background:radial-gradient(circle,rgba(255,255,255,.075) 1px,transparent 1.4px) 0 0/7px 7px,linear-gradient(180deg,#2A1152 0,#0D0818 55%)}
+header,nav{background:#0D0818}nav{border-top:1px solid var(--edge)}
+.logo-aew em{font-size:33px;font-stretch:125%;font-weight:900;color:#fff;letter-spacing:-.03em}.logo-season{background:none;color:#fff;padding:0;font-size:14px}
+nav button.nav-log,nav button.nav-log.active{background:#fff;color:#0D0818;border:0;border-radius:14px}
+.section-title,.hm-h h2,.chart-header,.wrestler-wrap-header h3,.hm-show,.lg-show,.roster-team-name,.lb-name,.lb-pts,.bn-pts,.sh-name{font-stretch:125%;font-weight:800;letter-spacing:-.03em}
+.section-title{font-size:32px}.hm-h h2{font-size:21px}.chart-header,.wrestler-wrap-header h3{font-size:18px}
+.chart-card,.wrestler-wrap,.settings-block,.swap-use-section,#hmScorers,#hmNights{background:rgba(32,23,58,.94)}
+#standingsList{background:none;border:0;padding:0;gap:8px}
+.lb-row{background:linear-gradient(90deg,var(--tct),#1B1430 80%);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}
+.lb-rank{border:0;border-radius:50%;width:38px;height:38px}.lb-name{font-size:21px}.lb-pts{font-size:29px}
+.lb-row.first{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:22px 18px 18px;border:0;color:#0D0818;background:radial-gradient(circle,rgba(0,0,0,.13) 1px,transparent 1.4px) 0 0/7px 7px,radial-gradient(90% 130% at 50% 0,rgba(255,255,255,.5),transparent 70%),var(--tc);box-shadow:0 0 44px -8px var(--tc)}
+.lb-row.first .lb-rank{display:none}.lb-row.first .lb-main{flex:1 1 100%;gap:9px}.lb-row.first .lb-name{font-size:clamp(42px,13.4vw,58px);font-weight:900;letter-spacing:-.05em}.lb-row.first .lb-pts{position:absolute;right:18px;bottom:15px;font-size:38px}.lb-row.first{position:relative}
+.lb-row.first .lb-bar{background:rgba(0,0,0,.2)}.lb-row.first .lb-bar i{background:#0D0818}.lb-row.first .lb-sub,.lb-row.first .lb-sub b{color:#0D0818;font-size:15px;min-height:30px;align-items:end}.lb-row.first .lb-pace{background:#0D0818;color:#fff}
+.hm-tonight,.sh-next{border:0;background:radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1.4px) 0 0/7px 7px,linear-gradient(100deg,#C2143A,#EE3B4C)}.hm-show{font-size:24px}.sh-next-go{background:#fff;border:0;color:#0D0818;font-size:15px}
+.chart-bar.maria{background:#FF5C93}.chart-bar.ryan{background:#4F93FF}.chart-bar.josh{background:#1FD0AC}.chart-bar.erik{background:#FFB52E}
+.sh-row{background:rgba(32,23,58,.94)}.sh-name{font-size:17px}.sh-type{border:0}.sh-row.cur{border-color:#fff}.sh-row.future{background:none}
+.lg-head{background:#150D28}.lg-show{font-size:25px}.lg-kick{color:var(--muted)}.lg-chip{background:#2A2046;border-radius:8px}.lg-chip.on{background:var(--tct);border-color:var(--tc)}.lg-chip .p{border-radius:0 7px 7px 0}.lg-chip .p.t1{background:none;color:#fff}.lg-row,.lg-row.open{border-radius:10px}.lg-rowhead{border-radius:10px 10px 0 0}.lg-grp.big .lg-grp-h{color:#fff}
+.roster-team-header{border:0;background:radial-gradient(90% 150% at 50% 0,rgba(255,255,255,.45),transparent 70%),var(--tc);color:#0D0818}.roster-team-name{color:inherit;font-size:27px}.roster-team-total,.roster-team-total b{color:#0D0818}.roster-edit-btn{background:#0D0818;border:0}
+.dr-style button[aria-checked="true"]{border-color:#fff}.btn-primary{border:0}
+:root{--team-maria:#FF5C93;--team-ryan:#4F93FF;--team-josh:#1FD0AC;--team-erik:#FFB52E}

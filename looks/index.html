@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AEW Fantasy looks</title>
-<meta name="claude:search" content="A side-by-side trial of five visual styles for a fantasy wrestling scoring app: the current one, a live broadcast, an arena fight poster, a snack nutrition label and a retro console menu. Each is the working app on sample scores. Tap a name to switch looks and use the app inside.">
+<meta name="claude:search" content="A side-by-side trial of seven visual styles for a fantasy wrestling scoring app: the current one, three with a live television feel and three softer, friendlier ones. Each is the working app on sample scores. Tap a name to switch looks and use the app inside.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -27,10 +27,10 @@ iframe{flex:1;min-height:0;border-radius:16px}}
 <div id="stage"></div>
 <script>
 {
-const L=[['now','Current','Sticker Night, as it looks today. All five use sample scores.'],['arena','Main Event','A live broadcast: house lights down, slanted name plates.'],['poster','Fight Bill','An arena poster. Whoever leads gets top billing.'],['label','Feed Me More','The back of a snack bag, with the race as nutrition facts.'],['console','Season Mode','An old wrestling cartridge menu, with life bars.']];
+const L=[['now','Current','Sticker Night, as it looks today. All seven use sample scores.'],['studio','Studio Desk','Live TV: bright sports-network tables with boxed scores.'],['tron','Big Screen','Live TV: the entrance video wall, lit in the leader’s colour.'],['saturday','Saturday Night','Live TV: an 80s studio show on your local channel.'],['chat','Group Chat','Friendlier: soft bubbles, one colour per person.'],['goodsport','Good Sport','Friendlier: chunky, playful blocks you want to press.'],['easy','Easy Night','Friendlier: calm, tidy and quick to read.']];
 const stage=document.getElementById('stage'),pick=document.getElementById('pick'),wide=matchMedia('(min-width:900px)');
-let cur='arena',tab='leaderboard';try{cur=localStorage.look||cur}catch(e){}
-if(!L.some(l=>l[0]===cur))cur='arena';
+let cur='studio',tab='leaderboard';try{cur=localStorage.look||cur}catch(e){}
+if(!L.some(l=>l[0]===cur))cur='studio';
 const sec=l=>`<section><h2>${l[1]}</h2><p>${l[2]}</p><iframe src="app.html#${l[0]}" title="${l[1]}"></iframe></section>`;
 const send=(f,m)=>f.contentWindow.postMessage(m,'*');
 const draw=()=>{stage.innerHTML=(wide.matches?L:L.filter(l=>l[0]===cur)).map(sec).join('');

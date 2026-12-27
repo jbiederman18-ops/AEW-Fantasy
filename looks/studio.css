@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400..800&display=swap');
+@import url('clean.css');
+/* STUDIO DESK: bright sports-network graphics. Black caption strips, white tables, scores in boxes. */
+:root{--bg:#D9DADD;--card:#fff;--surface:#F3F3F4;--ink:#0B0B0D;--text:#0B0B0D;--muted:#55565C;--line:#DCDDE0;--line-2:#B4B6BC;--edge:#C3C5CA;--red:#E00019;--ryback:#E00019;--belt:#FFD60A;
+--row:#fff;--track:#E4E5E8;--t2:#E4E5E8;--t2i:#0B0B0D;--t3:#0B0B0D;--t3i:#fff;--tag-bg:#E00019;--tag-fg:#fff;--dynamite:#FFD60A;--r-tag:0px;--r:0px;--r-card:0px;
+--font:'Sofia Sans',system-ui,sans-serif;--d:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif}
+body{background:linear-gradient(180deg,#F4F4F5,#C9CBD0)}
+header{background:#0B0B0D;color:#fff}.logo{color:#fff}.logo-aew{font-size:13px}.logo-aew em{font:900 45px/.8 var(--d);color:#fff;letter-spacing:0;margin-top:4px}
+.logo-season{background:#E00019;color:#fff;font:800 19px/1.15 var(--d);padding:2px 9px}
+nav{background:#0B0B0D;border:0}nav button{color:#B9BAC0}nav button.active{color:#fff}nav button.active::after{display:block;top:0;height:4px;left:14%;right:14%}
+nav button.nav-log{border-radius:0;border:0;margin-top:-10px;height:62px}
+.section-title{font-size:52px;font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:.85}
+.hm-h{background:#0B0B0D;color:#fff;margin:0;padding:7px 12px 6px;align-items:center}.hm-h h2{font-size:29px;font-weight:800;letter-spacing:0;text-transform:uppercase;line-height:1}.hm-h small,.hm-h button{color:#fff}
+.chart-card{padding-top:0}.chart-header{background:#0B0B0D;color:#fff;margin:0 -16px 14px;padding:7px 12px 6px;font-size:29px;font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:1}
+.wrestler-wrap-header{padding-top:0}.wrestler-wrap-header h3{background:#0B0B0D;color:#fff;margin:0 -14px 12px;padding:7px 12px 6px;font-size:29px;font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:1}
+.settings-block h3,.swap-use-section h3{font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:0}
+#standingsList,#hmScorers,#hmNights{border:0;padding:0}#standingsList{gap:2px;background:#D9DADD}#hmScorers,#hmNights{padding:0 12px}
+.lb-row,.lb-row.first{background:#fff;padding:0;gap:12px;grid-template-columns:46px minmax(0,1fr) 92px;min-height:74px}
+.lb-rank,.lb-row.first .lb-rank{width:46px;height:100%;border:0;font:800 30px/1 var(--d)}.lb-main{padding:9px 0}
+.lb-name{font-size:33px;font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.9}
+.lb-pts,.lb-row.first .lb-pts{align-self:stretch;display:grid;place-items:center;background:#0B0B0D;color:#fff;font-size:42px;font-weight:800;letter-spacing:0}
+.lb-row.first{min-height:112px}.lb-row.first .lb-name{font-size:52px;font-weight:900}.lb-row.first .lb-pts{font-size:58px;background:#E00019}.lb-row.first .lb-rank{font-size:42px}
+.lb-bar{height:5px;border-radius:0}.lb-bar i{border-radius:0}
+.hm-tonight,.sh-next{background:#0B0B0D;border:0;padding:0 0 0 14px;min-height:92px}.hm-tonight-main,.sh-next-main{padding:12px 0}.live-tag{background:#E00019;color:#fff}.live-tag::before{background:#fff}
+.hm-show{font-size:42px;font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:.9}.sh-next-go{align-self:stretch;height:auto;border:0;background:#E00019;color:#fff;padding:0 18px}
+.bn-rank{font:800 24px/1 var(--d)}.bn-pts,.wr-pts,.roster-pts-view,.sh-pts b{font-size:27px;letter-spacing:0}.bn-name{font-weight:800}
+.chart-bar{border-radius:0}.sh-type{border:0;font:800 20px/1 var(--d)}.sh-name{font-size:26px;text-transform:uppercase;letter-spacing:0;line-height:1}.sh-row{border:0}.sh-list{gap:3px}.sh-row.cur{outline:2px solid #E00019}.sh-row.future{background:#fff}
+.lg-head{background:#fff}.lg-show{font-size:42px;font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:.9}.lg-tab span,.lg-switch-txt span,.lg-row .pt{font:800 26px/1 var(--d)}
+.lg-grp-h{font:800 21px/1 var(--d);text-transform:uppercase}.lg-grp.big .lg-grp-h{color:#E00019}.lg-sec{font:800 24px/1 var(--d);text-transform:uppercase;color:var(--ink)}.lg-chip{border-color:#A9ABB2}.lg-chip .p{font:800 20px/1 var(--d)}.lg-chip .p.t1{color:#0B0B0D}
+.roster-team-header{background:var(--tc);border:0}.roster-team-name{font-size:46px;font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:.85}.roster-team-total{color:#0B0B0D}.rr-tabs button{font:800 23px/1 var(--d);text-transform:uppercase}

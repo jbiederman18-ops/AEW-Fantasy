@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500..900&display=swap');
+@import url('clean.css');
+/* GROUP CHAT: the four of you in one thread. Soft bubbles in each person's colour on plain white. */
+:root{--bg:#fff;--card:#fff;--surface:#F4F2F7;--ink:#241F2E;--text:#241F2E;--muted:#665F73;--line:#ECE8F1;--line-2:#CFC8DA;--edge:#DDD7E6;--red:#D92F45;--ryback:#D92F45;--belt:#FFD166;--row:#F4F2F7;--track:rgba(255,255,255,.85);--t2:#FFEFC8;--t2i:#5C3D00;--t3:#FFD9DE;--t3i:#96142A;--tag-bg:#241F2E;--tag-fg:#fff;--dynamite:#FFD166;--collision:#A9CBFF;--ppv:#FFA9C4;
+--r-tag:8px;--r:16px;--r-card:24px;--font:'Nunito',system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.logo-aew em{font-size:32px;font-weight:900;text-transform:none;letter-spacing:-.04em;color:#D92F45}.logo-season{background:#F4F2F7;border-radius:99px;padding:4px 12px}
+nav{border-top:1px solid var(--line)}nav button{font-weight:700}nav button.active{color:#D92F45}nav button.nav-log{border:0;border-radius:24px 24px 24px 7px;height:64px;margin-top:-18px}
+.section-title{font-weight:900;font-size:33px}.hm-h h2,.chart-header,.wrestler-wrap-header h3,.settings-block h3,.swap-use-section h3{font-weight:900;font-size:22px}
+#standingsList{border:0;padding:0;gap:9px}
+.lb-row{border-radius:24px 24px 24px 7px;padding:12px 18px 13px 13px}.lb-rank,.lb-row.first .lb-rank{border:0;border-radius:50%;width:44px;height:44px}
+.lb-name{font-weight:900;font-size:21px}.lb-pts{font-weight:900;font-size:30px}.lb-row:nth-child(4){margin-right:0}
+.lb-row.first{background:var(--tc);padding:18px 20px 18px 14px;border-radius:30px 30px 30px 8px}.lb-row.first .lb-rank{background:#fff;width:52px;height:52px;font-size:23px}.lb-row.first{grid-template-columns:52px minmax(0,1fr) auto}.lb-row.first .lb-name{font-size:31px}.lb-row.first .lb-pts{font-size:43px}.lb-row.first .lb-sub,.lb-row.first .lb-sub b{color:var(--ink)}.lb-row.first .lb-bar{background:rgba(255,255,255,.45)}.lb-row.first .lb-bar i{background:#241F2E}
+.lb-pace{border-radius:99px;padding:4px 10px}.lb-sub{color:#4A4456}
+.hm-tonight,.sh-next{border:0;border-radius:28px 28px 8px 28px;padding:18px}.hm-show{font-weight:900}.sh-next-go,.btn-primary,.btn-secondary{border-radius:99px}.sh-next-go{border:0;background:#fff;color:#241F2E}.live-tag{border-radius:99px;padding:2px 9px}
+#hmScorers,#hmNights,.chart-card,.wrestler-wrap{border:0;background:#F4F2F7}.wrestler-wrap-header{border:0}.wr-bar-wrap,.roster-bar{background:#E3DDEB}.bn-row,.wrestler-row{border-color:#E3DDEB}.bn-name{font-weight:800}
+.chart-bar{border-radius:6px 6px 0 0}.filter-tab,.sh-filter button,.rr-tabs button{border-radius:99px;font-weight:800}
+.sh-row{border:0;background:#F4F2F7;border-radius:20px 20px 20px 7px}.sh-type{border:0;width:56px}.sh-row.cur{outline:2px solid #D92F45}.sh-row.future{border:0;background:#F9F8FB}.sh-row.future .sh-type{border:0}
+.lg-row{border:0;border-radius:18px 18px 18px 6px}.lg-row.open{border:2px solid var(--tc);border-radius:20px}.lg-rowhead{border-radius:18px 18px 0 0}.lg-chip{border:0;background:#F4F2F7;border-radius:15px}.lg-chip.on{background:var(--tct);outline:2px solid var(--tc)}.lg-chip .p{border-radius:0 15px 15px 0}.lg-chip .p.t1{background:none}.lg-chip .p::before{display:none}.lg-tag{border-radius:99px;padding-left:12px}.lg-tag .x{border-radius:50%}.lg-grp.big .lg-grp-h{color:#B81E34}
+.lg-row.on .pt{border-radius:99px}.lg-show{font-weight:900}.roster-team-block{border:0;background:#F4F2F7}.roster-team-header{border:0;background:var(--tc)}.roster-team-total{color:var(--ink)}.roster-edit-btn{border:0;border-radius:99px}.roster-team-name{font-weight:900}
+.lg-switch{border-radius:16px}.lg-knob,.lg-knob::after{border-radius:99px}
+/* lighter team fills so small dark text stays readable on them */
+:root{--team-maria:#F77FA8;--team-ryan:#7DAAF8;--team-josh:#45CDB1;--team-erik:#F9BC45}
+[style*="--tc:#E0457B"],[style*="--tc: #E0457B"]{--tc:#F77FA8!important}[style*="--tc:#3A7BEA"],[style*="--tc: #3A7BEA"]{--tc:#7DAAF8!important}
+[style*="--tc:#12A88C"],[style*="--tc: #12A88C"]{--tc:#45CDB1!important}[style*="--tc:#F2A516"],[style*="--tc: #F2A516"]{--tc:#F9BC45!important}
